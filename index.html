@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -150,7 +149,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Portrait App Shell -->
-  <div id="app-shell" class="w-full min-h-screen flex flex-col pb-20">
+  <div id="app-shell" class="w-full min-h-screen flex flex-col pb-24">
 
   <!-- Sticky Minimal Portrait Header -->
   <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-borderSoft">
@@ -168,17 +167,22 @@
         </div>
       </button>
 
-      <button onclick="resetAndScan()" class="btn-secondary px-3 py-1.5 text-xs font-medium flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-        </svg>
-        <span>Reset</span>
-      </button>
+      <div class="flex items-center gap-1.5">
+        <button onclick="switchTab('about')" class="btn-secondary px-2.5 py-1.5 text-xs font-medium text-forest">
+          About
+        </button>
+        <button onclick="resetAndScan()" class="btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 w-full px-4 py-5">
+  <main class="flex-1 w-full px-4 py-5 pb-10">
 
     <!-- ==================== TAB 1: SCAN & ANALYZER ==================== -->
     <section id="tab-scan" class="tab-pane active">
@@ -327,23 +331,16 @@
         </div>
       </div>
 
-      <!-- AdSense Helpful Content Section -->
-      <article class="card p-4 mt-6 space-y-3 text-xs text-taupe leading-relaxed">
-        <h2 class="editorial-heading text-lg font-semibold text-charcoal">About ToneFit &amp; Undertone Styling</h2>
-        <p>
-          ToneFit helps you explore skin undertones, test garment shades side by side, and build balanced everyday outfits without clutter. Selecting shades that match your undertone and contrast level keeps shirts, trousers, chinos, and seasonal layers looking intentional.
-        </p>
-        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider">How to Get Accurate Results</h3>
-        <ul class="list-disc pl-4 space-y-1">
-          <li>Check tones near natural window daylight rather than harsh indoor bulbs.</li>
-          <li>Balance bold or high-contrast colors with neutral pieces like charcoal, beige, navy, or off-white.</li>
-          <li>Use the Quick Check tab to score a specific shirt or jacket shade before buying.</li>
-        </ul>
-        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider">Privacy &amp; Advertising</h3>
-        <p>
-          Photo sampling runs locally in your browser. Third-party advertising partners, including Google AdSense, may use cookies or similar technologies to serve relevant ads and measure performance under Google advertising policies.
-        </p>
-      </article>
+      <!-- Compact Link Card to About Section -->
+      <div class="card p-4 mt-5 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-charcoal">About ToneFit, Privacy &amp; Guide</p>
+          <p class="text-[11px] text-taupe">Read how ToneFit works and our privacy details.</p>
+        </div>
+        <button onclick="switchTab('about')" class="btn-secondary px-3 py-2 text-xs font-medium text-forest shrink-0">
+          Open
+        </button>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: MY PALETTE ==================== -->
@@ -491,25 +488,67 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 5: ABOUT & PRIVACY ==================== -->
+    <section id="tab-about" class="tab-pane space-y-4">
+      <div class="text-center pt-1">
+        <h2 class="editorial-heading text-2xl font-semibold text-charcoal">About ToneFit</h2>
+        <p class="text-xs text-taupe mt-1">Guide, color styling tips, privacy &amp; contact details.</p>
+      </div>
+
+      <article class="card p-4 space-y-3 text-xs text-taupe leading-relaxed">
+        <h3 class="editorial-heading text-lg font-semibold text-charcoal">What is ToneFit?</h3>
+        <p>
+          ToneFit is a simple, fast web tool designed to help users explore skin tones, undertones, outfit combinations, and visual harmony without clutter. Whether you are planning everyday wear, seasonal styling, or visual palettes, ToneFit makes comparing shades quick and straightforward.
+        </p>
+
+        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">How to Use ToneFit</h3>
+        <ul class="list-disc pl-4 space-y-1.5">
+          <li><strong>Scan Tab:</strong> Upload a daylight photo (optional) or choose from 12 balanced skin tones, pick your undertone, and use the Quick Quiz if unsure.</li>
+          <li><strong>Palette Tab:</strong> Explore 8 best colors, 4 tricky shades, metals, and fabric tips using the Live Swatch Drape.</li>
+          <li><strong>Outfits Tab:</strong> Browse Daily Casual, Formal, Party, and Winter pairings and save your favorites.</li>
+          <li><strong>Check Tab:</strong> Pick or upload any garment color to score how well it matches your skin tone.</li>
+        </ul>
+
+        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">Styling &amp; Color Tips</h3>
+        <p>
+          Pairing bold or saturated pieces with balanced neutrals—such as charcoal, beige, navy, khaki, or off-white—helps keep outfits clean and versatile. Checking colors in natural daylight gives the most accurate view of how tones work together.
+        </p>
+
+        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">Privacy &amp; Advertising</h3>
+        <p>
+          ToneFit does not require account registration, and photo sampling runs 100% locally inside your browser—your photos are never uploaded to a server. Third-party advertising partners, including Google AdSense, may use cookies or similar technologies to serve relevant ads and measure ad performance in accordance with Google's advertising policies.
+        </p>
+
+        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">Contact</h3>
+        <p>
+          For questions, suggestions, or feedback regarding ToneFit, please reach out through our official project repository or published social channel.
+        </p>
+      </article>
+    </section>
+
   </main>
 
-  <!-- Always-Visible Portrait Bottom Navigation Bar -->
-  <nav class="fixed sm:sticky bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderSoft px-2 py-2 flex items-center justify-around">
-    <button data-tab="scan" onclick="switchTab('scan')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
+  <!-- Always-Visible Portrait Bottom Navigation Bar (5 Tabs including About) -->
+  <nav class="fixed sm:sticky bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderSoft px-1 py-2 flex items-center justify-around">
+    <button data-tab="scan" onclick="switchTab('scan')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       <span>Scan</span>
     </button>
-    <button data-tab="palette" onclick="switchTab('palette')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
+    <button data-tab="palette" onclick="switchTab('palette')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
       <span>Palette</span>
     </button>
-    <button data-tab="outfits" onclick="switchTab('outfits')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
+    <button data-tab="outfits" onclick="switchTab('outfits')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
       <span>Outfits</span>
     </button>
-    <button data-tab="check" onclick="switchTab('check')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
+    <button data-tab="check" onclick="switchTab('check')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       <span>Check</span>
+    </button>
+    <button data-tab="about" onclick="switchTab('about')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>About</span>
     </button>
   </nav>
 
