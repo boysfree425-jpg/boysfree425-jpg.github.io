@@ -95,7 +95,6 @@
       transform: scale(1.05);
     }
 
-    /* Smooth tab fade-in */
     .tab-pane {
       display: none;
       animation: fadeIn 0.3s ease forwards;
@@ -109,12 +108,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Live Drape smooth background transition */
     #drape-frame {
       transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.45s ease;
     }
 
-    /* Toast animation */
     #toast {
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
@@ -124,7 +121,6 @@
       pointer-events: none;
     }
 
-    /* Hide scrollbar for clean horizontal strips */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -133,7 +129,6 @@
       scrollbar-width: none;
     }
 
-    /* Portrait App Shell on larger screens */
     @media (min-width: 640px) {
       body {
         background: #EFECE6;
@@ -159,7 +154,6 @@
   <!-- Sticky Minimal Portrait Header -->
   <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-borderSoft">
     <div class="px-4 h-16 flex items-center justify-between">
-      <!-- Logo -->
       <button onclick="switchTab('scan')" class="flex items-center gap-2 group focus:outline-none">
         <svg class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ToneFit TF Monogram">
           <path d="M18.2 10.5C18.2 9.4 17.5 8.5 16.5 8.2H22.2V28.5C22.2 31.2 20.6 33.2 18.2 33.6V10.5Z" fill="#2C3E35"/>
@@ -173,7 +167,6 @@
         </div>
       </button>
 
-      <!-- Action Button -->
       <button onclick="resetAndScan()" class="btn-secondary px-3 py-1.5 text-xs font-medium flex items-center gap-1.5">
         <svg class="w-3.5 h-3.5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
@@ -188,7 +181,6 @@
 
     <!-- ==================== TAB 1: SCAN & ANALYZER ==================== -->
     <section id="tab-scan" class="tab-pane active">
-      <!-- Minimal Portrait Hero Section -->
       <div class="text-center mb-6 pt-1">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand-light border border-borderSoft text-[11px] font-medium text-forest mb-3">
           <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
@@ -210,9 +202,7 @@
         </div>
       </div>
 
-      <!-- Analyzer Workspace -->
       <div id="analyzer-section" class="space-y-5">
-
         <!-- Step 1: Photo Upload & Canvas Sampler -->
         <div class="card p-4">
           <div class="flex items-center justify-between gap-2 mb-3">
@@ -226,10 +216,9 @@
           </div>
 
           <div class="space-y-3">
-            <!-- Upload Box / Canvas -->
             <div>
-              <div id="upload-dropzone" class="relative border-2 border-dashed border-sand rounded-2xl p-6 text-center bg-alabaster hover:bg-sand-light/60 transition cursor-pointer">
-                <input type="file" id="skin-photo-input" accept="image/*" class="hidden" />
+              <div id="upload-dropzone" onclick="document.getElementById('skin-photo-input').click()" class="relative border-2 border-dashed border-sand rounded-2xl p-6 text-center bg-alabaster hover:bg-sand-light/60 transition cursor-pointer">
+                <input type="file" id="skin-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
                 <div class="w-10 h-10 rounded-full bg-white border border-borderSoft flex items-center justify-center mx-auto mb-2 shadow-sm">
                   <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
@@ -238,7 +227,7 @@
                 <p class="text-xs font-medium text-charcoal">Tap to upload a daylight selfie</p>
                 <p class="text-[11px] text-taupe mt-0.5">JPG, PNG or WEBP</p>
               </div>
-              <!-- Prominent 100% Private Badge -->
+
               <div class="mt-2.5 flex items-center gap-2 px-3 py-2 rounded-xl bg-sage/10 border border-sage/20 text-[11px] text-forest font-medium">
                 <svg class="w-4 h-4 text-sage shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
@@ -246,9 +235,8 @@
                 <span>100% Private — processed locally in your browser.</span>
               </div>
 
-              <!-- Canvas Container -->
               <div id="canvas-wrapper" class="hidden relative rounded-2xl overflow-hidden border border-borderSoft bg-alabaster mt-2">
-                <canvas id="skin-canvas" class="w-full max-h-[280px] object-contain cursor-crosshair block mx-auto"></canvas>
+                <canvas id="skin-canvas" onclick="sampleCanvasColor(event)" class="w-full max-h-[280px] object-contain cursor-crosshair block mx-auto"></canvas>
                 <div id="sample-indicator" class="hidden pointer-events-none absolute w-6 h-6 -ml-3 -mt-3 rounded-full border-2 border-white shadow-md ring-2 ring-forest"></div>
                 <div class="bg-charcoal/80 text-white text-[11px] px-2.5 py-1 absolute bottom-2.5 left-2.5 rounded-full backdrop-blur-sm">
                   Tap your skin to sample
@@ -256,7 +244,6 @@
               </div>
             </div>
 
-            <!-- Sampled Color Feedback -->
             <div class="bg-alabaster border border-borderSoft rounded-2xl p-3.5">
               <div class="flex items-center gap-3">
                 <div id="sampled-dot" class="w-11 h-11 rounded-full border-2 border-white shadow-sm shrink-0" style="background-color: #C08C63;"></div>
@@ -276,10 +263,7 @@
             <h2 class="editorial-heading text-lg font-semibold text-charcoal">2. Choose Your Skin Tone</h2>
             <p class="text-xs text-taupe mt-0.5">Select from 12 balanced shades.</p>
           </div>
-
-          <div id="skin-tone-groups" class="space-y-4">
-            <!-- Populated by JS into 3 grouped rows -->
-          </div>
+          <div id="skin-tone-groups" class="space-y-4"></div>
         </div>
 
         <!-- Step 3: Undertone & Quick Quiz -->
@@ -297,7 +281,6 @@
             <p class="text-xs text-taupe">Subtle hue beneath your surface skin.</p>
           </div>
 
-          <!-- Collapsible 2-Question Quiz -->
           <div id="undertone-quiz" class="hidden mb-4 bg-alabaster border border-borderSoft rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center justify-between">
               <p class="text-xs font-semibold text-charcoal">Quick Undertone Finder</p>
@@ -321,10 +304,7 @@
             </div>
           </div>
 
-          <!-- 4 Undertone Cards -->
-          <div id="undertone-grid" class="grid grid-cols-2 gap-2.5">
-            <!-- Populated by JS -->
-          </div>
+          <div id="undertone-grid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
         <!-- Step 4: Style Preference & CTA -->
@@ -344,13 +324,29 @@
             </svg>
           </button>
         </div>
-
       </div>
+
+      <!-- AdSense Helpful Content Section -->
+      <article class="card p-4 mt-6 space-y-3 text-xs text-taupe leading-relaxed">
+        <h2 class="editorial-heading text-lg font-semibold text-charcoal">About ToneFit &amp; Undertone Styling</h2>
+        <p>
+          ToneFit helps you explore skin undertones, test garment shades side by side, and build balanced everyday outfits without clutter. Selecting shades that match your undertone and contrast level keeps shirts, trousers, chinos, and seasonal layers looking intentional.
+        </p>
+        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider">How to Get Accurate Results</h3>
+        <ul class="list-disc pl-4 space-y-1">
+          <li>Check tones near natural window daylight rather than harsh indoor bulbs.</li>
+          <li>Balance bold or high-contrast colors with neutral pieces like charcoal, beige, navy, or off-white.</li>
+          <li>Use the Quick Check tab to score a specific shirt or jacket shade before buying.</li>
+        </ul>
+        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider">Privacy &amp; Advertising</h3>
+        <p>
+          Photo sampling runs locally in your browser. Third-party advertising partners, including Google AdSense, may use cookies or similar technologies to serve relevant ads and measure performance under Google advertising policies.
+        </p>
+      </article>
     </section>
 
     <!-- ==================== TAB 2: MY PALETTE ==================== -->
     <section id="tab-palette" class="tab-pane space-y-4">
-      <!-- Live Swatch Drape (Featured on Top in Portrait) -->
       <div class="card p-4 flex flex-col">
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="editorial-heading text-base font-semibold text-charcoal">Live Swatch Drape</h3>
@@ -366,7 +362,6 @@
         </div>
       </div>
 
-      <!-- Profile Summary Card -->
       <div class="card p-4">
         <div class="flex flex-wrap items-center gap-1.5 mb-3">
           <span id="profile-season-badge" class="px-2.5 py-0.5 rounded-full bg-forest text-white text-[11px] font-medium">Warm Autumn</span>
@@ -388,43 +383,30 @@
 
         <div class="grid grid-cols-2 gap-2 mt-3">
           <button onclick="downloadPaletteCard()" class="btn-primary px-3 py-2.5 text-xs font-medium flex items-center justify-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-            </svg>
-            Save Card
+            <span>Save Card</span>
           </button>
           <button onclick="copyPaletteSummary()" class="btn-secondary px-3 py-2.5 text-xs font-medium flex items-center justify-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-            </svg>
-            Copy
+            <span>Copy</span>
           </button>
         </div>
       </div>
 
-      <!-- Best Colors For You (8 Swatches) -->
       <div class="card p-4">
         <div class="flex items-center justify-between mb-3">
           <h3 class="editorial-heading text-lg font-semibold text-charcoal">Best Colors</h3>
           <span class="text-[11px] font-medium text-sage bg-sage/10 px-2.5 py-0.5 rounded-full">8 Shades</span>
         </div>
-        <div id="best-colors-grid" class="grid grid-cols-2 gap-2.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="best-colors-grid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Tricky / Low-Contrast Shades (4 Swatches) -->
       <div class="card p-4">
         <div class="mb-3">
           <h3 class="editorial-heading text-lg font-semibold text-charcoal">Tricky / Low-Contrast</h3>
           <p class="text-[11px] text-taupe mt-0.5">Pair with a contrasting layer from your Best Colors.</p>
         </div>
-        <div id="avoid-colors-grid" class="grid grid-cols-2 gap-2.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="avoid-colors-grid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Deeper Styling Insights -->
       <div class="space-y-4">
         <div class="card p-4">
           <h3 class="editorial-heading text-base font-semibold text-charcoal mb-3">Metals & Accessories</h3>
@@ -444,10 +426,7 @@
         <p class="text-xs text-taupe">Tailored for <span id="outfit-profile-label" class="font-medium text-charcoal">your palette</span>.</p>
         <div class="flex items-center gap-2 pt-1">
           <button onclick="shuffleOutfits()" class="btn-secondary flex-1 py-2 text-xs font-medium flex items-center justify-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-            </svg>
-            Shuffle Looks
+            <span>Shuffle Looks</span>
           </button>
           <button onclick="toggleSavedLooks()" id="saved-toggle-btn" class="btn-primary flex-1 py-2 text-xs font-medium flex items-center justify-center gap-1.5">
             Saved (<span id="saved-count">0</span>)
@@ -455,7 +434,6 @@
         </div>
       </div>
 
-      <!-- Occasion Filter Tabs -->
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="occasion-tabs">
         <button data-occ="All" onclick="filterOccasion('All')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">All</button>
         <button data-occ="Daily Casual" onclick="filterOccasion('Daily Casual')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Daily Casual</button>
@@ -464,10 +442,7 @@
         <button data-occ="Winter Look" onclick="filterOccasion('Winter Look')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Winter</button>
       </div>
 
-      <!-- Outfit Grid (Single column in Portrait) -->
-      <div id="outfits-grid" class="grid grid-cols-1 gap-4">
-        <!-- Populated by JS -->
-      </div>
+      <div id="outfits-grid" class="grid grid-cols-1 gap-4"></div>
     </section>
 
     <!-- ==================== TAB 4: QUICK CHECK ==================== -->
@@ -478,7 +453,6 @@
       </div>
 
       <div class="card p-4 space-y-5">
-        <!-- Contrast Preview -->
         <div class="rounded-2xl border border-borderSoft p-4 flex items-center justify-center gap-5 bg-alabaster">
           <div class="text-center">
             <div id="qc-skin-circle" class="w-16 h-16 rounded-full border-2 border-white shadow-sm mx-auto" style="background-color: #C08C63;"></div>
@@ -491,7 +465,6 @@
           </div>
         </div>
 
-        <!-- Color Picker -->
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-borderSoft bg-white">
           <div class="flex items-center gap-3">
             <input type="color" id="quick-color-picker" value="#2C3E35" oninput="runQuickCheck(this.value)" class="w-12 h-11 rounded-lg border border-borderSoft cursor-pointer bg-white p-0.5" />
@@ -506,7 +479,6 @@
           </label>
         </div>
 
-        <!-- Result Score Box -->
         <div id="qc-result-box" class="bg-alabaster border border-borderSoft rounded-2xl p-5 text-center">
           <div class="inline-flex items-baseline gap-1">
             <span id="qc-score" class="editorial-heading text-5xl font-bold text-sage">9</span>
@@ -552,19 +524,15 @@
   <canvas id="export-canvas" width="1080" height="1920" class="hidden"></canvas>
 
   <script>
-    // ==================== DATA DEFINITIONS ====================
     const SKIN_TONES = [
-      // Fair & Light
       { id: 'porcelain', group: 'Fair & Light', name: 'Porcelain', hex: '#FDECE2' },
       { id: 'ivory', group: 'Fair & Light', name: 'Ivory', hex: '#F7DFCE' },
       { id: 'light-beige', group: 'Fair & Light', name: 'Light Beige', hex: '#F0CFAF' },
       { id: 'warm-peach', group: 'Fair & Light', name: 'Warm Peach', hex: '#E7BC98' },
-      // Medium & Olive
       { id: 'light-wheatish', group: 'Medium & Olive', name: 'Light Wheatish', hex: '#DCB08A' },
       { id: 'golden-sand', group: 'Medium & Olive', name: 'Golden Sand', hex: '#CE9D74' },
       { id: 'medium-wheatish', group: 'Medium & Olive', name: 'Medium Wheatish', hex: '#C08C63' },
       { id: 'warm-olive', group: 'Medium & Olive', name: 'Warm Olive / Tan', hex: '#AF7B54' },
-      // Tan, Brown & Deep
       { id: 'caramel', group: 'Tan, Brown & Deep', name: 'Caramel / Bronze', hex: '#9A6946' },
       { id: 'rich-almond', group: 'Tan, Brown & Deep', name: 'Rich Almond', hex: '#835536' },
       { id: 'deep-chestnut', group: 'Tan, Brown & Deep', name: 'Deep Chestnut', hex: '#6B4229' },
@@ -578,501 +546,160 @@
       { id: 'Olive', label: 'Olive', hint: 'Subtle greenish/muted neutral tint' },
     ];
 
-    const PALETTES = {
-      'Fair_Cool': {
-        season: 'True Winter / Cool Summer',
-        tip: 'Crisp cool blues, true berry tones, and clean whites create luminous contrast against your fair cool complexion.',
+    const BASE_PALETTES = {
+      Warm: {
+        season: 'Warm Autumn / Spring',
+        tip: 'Rich earthy shades, warm neutrals, and deep greens effortlessly brighten your natural golden glow.',
         best: [
-          { name: 'Cobalt Blue', hex: '#1E4FA3' },
-          { name: 'Crisp White', hex: '#F9FAFC' },
-          { name: 'Cool Berry', hex: '#9E2A5B' },
-          { name: 'Dusty Rose', hex: '#C4818F' },
-          { name: 'True Navy', hex: '#1B2A4A' },
-          { name: 'Icy Blue', hex: '#B7D4E8' },
-          { name: 'Slate Grey', hex: '#5A6673' },
-          { name: 'Plum', hex: '#5B3256' },
+          { name: 'Forest Olive', hex: '#2C3E35' },
+          { name: 'Warm Sand', hex: '#D8CBB8' },
+          { name: 'Terracotta', hex: '#B85D4F' },
+          { name: 'Espresso', hex: '#4A3525' },
+          { name: 'Sage Leaf', hex: '#5D7B68' },
+          { name: 'Oatmeal', hex: '#EDE4D6' },
+          { name: 'Rust Ochre', hex: '#A8643A' },
+          { name: 'Deep Teal', hex: '#285354' },
         ],
         avoid: [
-          { name: 'Mustard', hex: '#C9962B', reason: 'Too warm & yellow against cool rosy skin' },
-          { name: 'Orange', hex: '#E06D2B', reason: 'Clashes strongly with cool undertones' },
-          { name: 'Warm Camel', hex: '#C19A6B', reason: 'Can make fair cool skin look sallow' },
-          { name: 'Neon Yellow', hex: '#E8F043', reason: 'Overpowers delicate cool clarity' },
+          { name: 'Icy Neon Pink', hex: '#FF77C8' },
+          { name: 'Stark Neon Cyan', hex: '#00E5FF' },
+          { name: 'Electric Violet', hex: '#7B2CBF' },
+          { name: 'Harsh Silver-White', hex: '#E8EEF5' },
         ],
-        metals: [
-          { name: 'Sterling Silver', note: 'Top choice — brightens cool undertones' },
-          { name: 'White Gold / Platinum', note: 'Sleek, luminous everyday finish' },
-          { name: 'Cool Matte Black Frames', note: 'Creates crisp editorial contrast' },
-        ],
-        fabrics: [
-          { name: 'Crisp Cotton Poplin', note: 'Structured finish enhances cool clarity' },
-          { name: 'Fine Merino & Cashmere', note: 'Sleek drape in navy, plum, or slate' },
-          { name: 'Classic Breton Stripes', note: 'High-contrast cool stripes look sharp' },
-        ]
+        metals: ['Brushed Gold', 'Antique Brass', 'Warm Champagne'],
+        fabrics: ['Brushed Cotton', 'Linen & Twill', 'Earthy Minimalist Checks']
       },
-      'Fair_Warm': {
-        season: 'Light Spring / Warm Spring',
-        tip: 'Fresh corals, warm creams, turquoise, and soft golden hues illuminate your light golden glow without feeling heavy.',
+      Cool: {
+        season: 'Cool Summer / Winter',
+        tip: 'Crisp cool tones, deep navys, and clean neutrals bring clarity and balance to cool undertones.',
         best: [
-          { name: 'Coral Peach', hex: '#E8836B' },
-          { name: 'Warm Cream', hex: '#F6EFE2' },
-          { name: 'Turquoise', hex: '#2FA6A0' },
-          { name: 'Soft Gold', hex: '#D9B45A' },
-          { name: 'Sky Blue', hex: '#7FB7D8' },
-          { name: 'Mint', hex: '#88C9B2' },
-          { name: 'Warm Caramel', hex: '#B87B4B' },
-          { name: 'Light Camel', hex: '#D2B18C' },
+          { name: 'Midnight Navy', hex: '#1E2D42' },
+          { name: 'Cool Slate', hex: '#5A6B7C' },
+          { name: 'Soft Berry', hex: '#8C4A63' },
+          { name: 'Crisp Alabaster', hex: '#F4F5F7' },
+          { name: 'Pine Spruce', hex: '#26463E' },
+          { name: 'Plum Dusk', hex: '#523A5E' },
+          { name: 'Charcoal Ash', hex: '#2B2F36' },
+          { name: 'Dusty Blue', hex: '#6B8BA4' },
         ],
         avoid: [
-          { name: 'Stark Black', hex: '#141414', reason: 'Too harsh against light warm skin' },
-          { name: 'Cool Grey', hex: '#9EA7AD', reason: 'Drains your natural sunlit warmth' },
-          { name: 'Deep Burgundy', hex: '#5D1F2D', reason: 'Too dark and cool for spring lightness' },
-          { name: 'Neon Magenta', hex: '#E03C8A', reason: 'Overpowers warm peachy undertones' },
+          { name: 'Bright Mustard', hex: '#E5A910' },
+          { name: 'Tangerine Neon', hex: '#FF6B1A' },
+          { name: 'Muddy Khaki', hex: '#8A795D' },
+          { name: 'Yellow-Orange', hex: '#FF8C00' },
         ],
-        metals: [
-          { name: 'Yellow Gold', note: 'Best match — adds radiant warmth' },
-          { name: 'Rose Gold', note: 'Soft, flattering peachy glow' },
-          { name: 'Light Tortoiseshell', note: 'Harmonizes gently with warm hair & skin' },
-        ],
-        fabrics: [
-          { name: 'Lightweight Linen & Cotton', note: 'Breezy textures match spring freshness' },
-          { name: 'Soft Bouclé & Fine Knits', note: 'Cozy warmth in cream or peach' },
-          { name: 'Delicate Warm Prints', note: 'Small airy patterns feel balanced' },
-        ]
+        metals: ['Sterling Silver', 'Platinum', 'Cool White Gold'],
+        fabrics: ['Crisp Poplin', 'Fine Merino', 'Clean Geometric Stripes']
       },
-      'Fair_Neutral': {
-        season: 'Soft Summer',
-        tip: 'Gentle, muted tones like soft rose, periwinkle, sage, and pearl grey keep your fair balanced complexion serene and polished.',
+      Neutral: {
+        season: 'Soft Balanced Neutral',
+        tip: 'Balanced mid-tones, soft earth hues, and refined neutrals adapt smoothly across casual and smart looks.',
         best: [
-          { name: 'Soft Rose', hex: '#C8929B' },
-          { name: 'Periwinkle', hex: '#7E8EC2' },
-          { name: 'Sage', hex: '#849A8B' },
-          { name: 'Pearl Grey', hex: '#C9CDD0' },
-          { name: 'Cocoa', hex: '#6E554B' },
-          { name: 'Lavender', hex: '#A99AC4' },
-          { name: 'Chambray Blue', hex: '#6E8CA8' },
-          { name: 'Off-White', hex: '#F4F1EC' },
+          { name: 'Charcoal Slate', hex: '#2F3437' },
+          { name: 'Warm Stone', hex: '#C8BFA8' },
+          { name: 'Deep Sage', hex: '#456355' },
+          { name: 'Soft Ecru', hex: '#F3EFE6' },
+          { name: 'Cocoa Taupe', hex: '#6B584C' },
+          { name: 'Muted Indigo', hex: '#34495E' },
+          { name: 'Clay Rose', hex: '#A66E63' },
+          { name: 'Olive Moss', hex: '#5E6B4B' },
         ],
         avoid: [
-          { name: 'Harsh Orange', hex: '#E66324', reason: 'Too loud for soft neutral harmony' },
-          { name: 'Electric Neon', hex: '#39FF14', reason: 'Completely overpowers muted clarity' },
-          { name: 'Jet Black', hex: '#111111', reason: 'Choose soft cocoa or charcoal instead' },
-          { name: 'Chartreuse', hex: '#B9CC33', reason: 'Creates an unflattering yellow cast' },
+          { name: 'Hyper Neon Lime', hex: '#B8FF00' },
+          { name: 'Blinding Hot Magenta', hex: '#FF007F' },
+          { name: 'Acid Yellow', hex: '#F6FF00' },
+          { name: 'Harsh Neon Orange', hex: '#FF5500' },
         ],
-        metals: [
-          { name: 'Brushed Silver', note: 'Soft satin finish matches neutral balance' },
-          { name: 'Champagne Gold', note: 'Gentle warmth without yellow glare' },
-          { name: 'Translucent Grey Acetate', note: 'Minimal eyewear that never overwhelms' },
-        ],
-        fabrics: [
-          { name: 'Brushed Cotton & Jersey', note: 'Soft matte finishes look effortless' },
-          { name: 'Chiffon & Chambray', note: 'Fluid textures complement muted hues' },
-          { name: 'Tone-on-Tone Layers', note: 'Subtle monochromatic styling shines' },
-        ]
+        metals: ['Champagne Gold', 'Soft Rose Gold', 'Brushed Pewter'],
+        fabrics: ['Supima Cotton', 'Lightweight Chinos', 'Subtle Herringbone']
       },
-      'Fair_Olive': {
-        season: 'Muted Soft Autumn',
-        tip: 'Softly muted earthy hues—warm taupe, dusty teal, stone beige, and eucalyptus—flatter your subtle olive undertone.',
+      Olive: {
+        season: 'Muted Olive Harmony',
+        tip: 'Earthy greens, warm neutrals, and rich spices complement olive depth without washing out your tone.',
         best: [
-          { name: 'Warm Taupe', hex: '#9D8C7D' },
-          { name: 'Dusty Teal', hex: '#4F7A7D' },
-          { name: 'Soft Moss', hex: '#6B7D63' },
-          { name: 'Stone Beige', hex: '#CFC5B6' },
-          { name: 'Terracotta', hex: '#B86A50' },
-          { name: 'Eucalyptus', hex: '#7D968A' },
-          { name: 'Antique White', hex: '#F2ECE1' },
-          { name: 'Espresso', hex: '#4B3A31' },
+          { name: 'Deep Forest', hex: '#25382E' },
+          { name: 'Khaki Sand', hex: '#C7B69B' },
+          { name: 'Burnt Sienna', hex: '#9E4B38' },
+          { name: 'Warm Cream', hex: '#F2EBD9' },
+          { name: 'Dark Espresso', hex: '#3B281E' },
+          { name: 'Teal Slate', hex: '#2B5255' },
+          { name: 'Cinnamon', hex: '#8C5332' },
+          { name: 'Dark Charcoal', hex: '#222426' },
         ],
         avoid: [
-          { name: 'Bubblegum Pink', hex: '#F78FB3', reason: 'Brings out greenness in olive skin' },
-          { name: 'Icy Silver', hex: '#CFD6DC', reason: 'Can make fair olive skin look washed out' },
-          { name: 'Pure White', hex: '#FFFFFF', reason: 'Too stark — antique white is softer' },
-          { name: 'Neon Green', hex: '#52FF6D', reason: 'Clashes heavily with muted olive depth' },
+          { name: 'Pastel Baby Pink', hex: '#F8C8DC' },
+          { name: 'Neon Magenta', hex: '#FF1E8A' },
+          { name: 'Chalky Pastel Blue', hex: '#B5D8EB' },
+          { name: 'Fluorescent Yellow', hex: '#E6FF00' },
         ],
-        metals: [
-          { name: 'Antique Gold / Brass', note: 'Soft aged warmth without shine' },
-          { name: 'Brushed Pewter', note: 'Quiet, grounded neutral metal' },
-          { name: 'Muted Amber Tortoise', note: 'Pairs naturally with earthy palettes' },
-        ],
-        fabrics: [
-          { name: 'Washed Linen & Slub Cotton', note: 'Organic matte texture suits olive tones' },
-          { name: 'Light Suede & Twill', note: 'Adds quiet depth and richness' },
-          { name: 'Soft Herringbone', note: 'Understated pattern over sharp stripes' },
-        ]
-      },
-      'Medium_Cool': {
-        season: 'True Summer / Deep Winter',
-        tip: 'Rich jewel tones like royal navy, emerald, magenta berry, and charcoal give your medium cool skin crisp definition.',
-        best: [
-          { name: 'Royal Navy', hex: '#1B365D' },
-          { name: 'Emerald Jewel', hex: '#146B52' },
-          { name: 'Magenta Berry', hex: '#9B2259' },
-          { name: 'Charcoal', hex: '#383E46' },
-          { name: 'Cool Lavender', hex: '#9B89B3' },
-          { name: 'Crisp Ivory', hex: '#F5F4F0' },
-          { name: 'Burgundy Wine', hex: '#632635' },
-          { name: 'Steel Blue', hex: '#4A6B8A' },
-        ],
-        avoid: [
-          { name: 'Mustard Yellow', hex: '#C9962B', reason: 'Too warm and muddy for cool undertones' },
-          { name: 'Pumpkin Orange', hex: '#D96B27', reason: 'Clashes sharply with cool skin clarity' },
-          { name: 'Warm Rust', hex: '#9E472A', reason: 'Too orange-heavy for cool balance' },
-          { name: 'Beige Tan', hex: '#C8B296', reason: 'Can blend into skin and look dull' },
-        ],
-        metals: [
-          { name: 'Polished Silver', note: 'Creates sleek, bright contrast' },
-          { name: 'White Gold', note: 'Refined luxury finish for daily wear' },
-          { name: 'Black or Slate Frames', note: 'Sharp, structured eyewear pairing' },
-        ],
-        fabrics: [
-          { name: 'Structured Wool & Twill', note: 'Clean tailoring enhances jewel tones' },
-          { name: 'Sateen & Silk Blends', note: 'Subtle sheen elevates burgundy & emerald' },
-          { name: 'Geometric Cool Prints', note: 'Crisp patterns look effortless' },
-        ]
-      },
-      'Medium_Warm': {
-        season: 'Warm Autumn',
-        tip: 'Sun-baked spices, burnt terracotta, mustard ochre, and chocolate brown ignite your medium golden complexion.',
-        best: [
-          { name: 'Burnt Terracotta', hex: '#A94F35' },
-          { name: 'Mustard Ochre', hex: '#C68F2D' },
-          { name: 'Deep Teal', hex: '#1F5B5E' },
-          { name: 'Rust', hex: '#8F3E28' },
-          { name: 'Warm Cream', hex: '#F3EBD8' },
-          { name: 'Chocolate Brown', hex: '#4E3122' },
-          { name: 'Cinnamon', hex: '#9E5C38' },
-          { name: 'Amber Gold', hex: '#C99438' },
-        ],
-        avoid: [
-          { name: 'Icy Pastel Pink', hex: '#F3C6D3', reason: 'Too cool & chalky on golden skin' },
-          { name: 'Baby Blue', hex: '#B5D3E7', reason: 'Looks washed out against warm depth' },
-          { name: 'Cool Silver Grey', hex: '#AEB6BC', reason: 'Dulls your natural golden undertone' },
-          { name: 'Harsh Black', hex: '#121212', reason: 'Chocolate brown feels much richer' },
-        ],
-        metals: [
-          { name: 'Brushed Yellow Gold', note: 'Top choice — brings out sunlit glow' },
-          { name: 'Bronze & Copper', note: 'Rich artisanal warmth' },
-          { name: 'Warm Tortoiseshell', note: 'Effortless match with brown & amber' },
-        ],
-        fabrics: [
-          { name: 'Corduroy & Suede', note: 'Tactile warmth elevates autumn hues' },
-          { name: 'Textured Linen', note: 'Ideal for cream, rust, and cinnamon' },
-          { name: 'Earthy Plaids & Paisley', note: 'Rich warm patterns look timeless' },
-        ]
-      },
-      'Medium_Neutral': {
-        season: 'Soft Autumn / Soft Summer',
-        tip: 'Balanced, sophisticated hues like dusty mauve, petrol blue, warm sand, and soft navy harmonize effortlessly with your skin.',
-        best: [
-          { name: 'Dusty Mauve', hex: '#8F6A73' },
-          { name: 'Petrol Blue', hex: '#2D5863' },
-          { name: 'Warm Sand', hex: '#D6C6B2' },
-          { name: 'Soft Navy', hex: '#2C3D52' },
-          { name: 'Pine', hex: '#345448' },
-          { name: 'Warm Rose', hex: '#B57B7B' },
-          { name: 'Slate', hex: '#545B61' },
-          { name: 'Greige', hex: '#9E968E' },
-        ],
-        avoid: [
-          { name: 'Neon Lime', hex: '#BFFF00', reason: 'Too electric for balanced harmony' },
-          { name: 'Stark Pure White', hex: '#FFFFFF', reason: 'Warm sand or off-white is smoother' },
-          { name: 'Electric Yellow', hex: '#FFF200', reason: 'Overpowers natural subtle warmth' },
-          { name: 'Harsh Orange', hex: '#F26419', reason: 'Too saturated for muted balance' },
-        ],
-        metals: [
-          { name: 'Mixed Gold & Silver', note: 'Wear both effortlessly on neutral skin' },
-          { name: 'Champagne Gold', note: 'Quiet editorial sophistication' },
-          { name: 'Matte Gunmetal', note: 'Modern minimalist accent' },
-        ],
-        fabrics: [
-          { name: 'Brushed Twill & Cotton', note: 'Smooth modern drape for everyday' },
-          { name: 'Fine Gauge Knitwear', note: 'Flatters mauve, pine, and greige' },
-          { name: 'Minimalist Tonal Sets', note: 'Layer shades from the same family' },
-        ]
-      },
-      'Medium_Olive': {
-        season: 'True Olive Autumn',
-        tip: 'Deep, grounded colors like espresso, burnt sienna, deep plum, and petrol teal make medium olive skin look radiant and clear.',
-        best: [
-          { name: 'Espresso Brown', hex: '#422B22' },
-          { name: 'Burnt Sienna', hex: '#9E4B33' },
-          { name: 'Deep Plum', hex: '#522C42' },
-          { name: 'Cream Ivory', hex: '#EFE8DA' },
-          { name: 'Khaki Sand', hex: '#B5A282' },
-          { name: 'Petrol Teal', hex: '#285258' },
-          { name: 'Brick Red', hex: '#8E352E' },
-          { name: 'Warm Charcoal', hex: '#3E3B39' },
-        ],
-        avoid: [
-          { name: 'Pastel Lavender', hex: '#CABCE6', reason: 'Can make olive skin appear ashy' },
-          { name: 'Neon Yellow', hex: '#F4FF3B', reason: 'Too acidic against natural olive tint' },
-          { name: 'Icy Mint', hex: '#BCE8DA', reason: 'Looks chalky next to medium warmth' },
-          { name: 'Pale Grey', hex: '#D0D5D9', reason: 'Drains depth from your complexion' },
-        ],
-        metals: [
-          { name: 'Antique Brass / Gold', note: 'Amplifies richness without harsh shine' },
-          { name: 'Aged Bronze', note: 'Deep natural harmony with olive' },
-          { name: 'Dark Tortoise Eyewear', note: 'Grounded warm contrast' },
-        ],
-        fabrics: [
-          { name: 'Heavy Cotton & Canvas', note: 'Structured drape fits grounded hues' },
-          { name: 'Ribbed Knits & Corduroy', note: 'Rich textures enhance espresso & plum' },
-          { name: 'Subtle Textured Weaves', note: 'Avoid overly busy pastel prints' },
-        ]
-      },
-      'Deep_Cool': {
-        season: 'Deep Winter',
-        tip: 'High-contrast jewel tones—electric cobalt, ruby red, pure white, and royal purple—look breathtaking on deep cool skin.',
-        best: [
-          { name: 'Electric Cobalt', hex: '#1F4FD8' },
-          { name: 'Pure Crisp White', hex: '#FFFFFF' },
-          { name: 'Ruby Red', hex: '#A61C3C' },
-          { name: 'Royal Purple', hex: '#4B2870' },
-          { name: 'Fuchsia', hex: '#C2186A' },
-          { name: 'Midnight Navy', hex: '#15223B' },
-          { name: 'Cool Silver', hex: '#B8C0C8' },
-          { name: 'Emerald', hex: '#0F6B50' },
-        ],
-        avoid: [
-          { name: 'Muddy Brown', hex: '#6E5A48', reason: 'Too dull against crisp cool depth' },
-          { name: 'Dusty Beige', hex: '#C9B9A6', reason: 'Looks flat and washed out' },
-          { name: 'Pale Peach', hex: '#F2C6B2', reason: 'Too soft and warm for deep winter' },
-          { name: 'Muted Orange', hex: '#C47A53', reason: 'Clashes with cool luminous skin' },
-        ],
-        metals: [
-          { name: 'Bright Sterling Silver', note: 'Stunning luminous pop on deep skin' },
-          { name: 'Platinum / White Gold', note: 'Crisp high-contrast polish' },
-          { name: 'Glossy Black Frames', note: 'Bold, architectural elegance' },
-        ],
-        fabrics: [
-          { name: 'Silk, Satin & Velvet', note: 'Lustrous sheen elevates ruby & emerald' },
-          { name: 'Crisp Poplin Shirting', note: 'Pure white creates iconic contrast' },
-          { name: 'Bold Graphic Prints', note: 'High-contrast patterns shine on you' },
-        ]
-      },
-      'Deep_Warm': {
-        season: 'Rich Warm Autumn',
-        tip: 'Vibrant warm hues like golden mustard, saffron, burnt orange, copper, and warm ivory celebrate your rich golden undertones.',
-        best: [
-          { name: 'Golden Mustard', hex: '#D49A2A' },
-          { name: 'Saffron Yellow', hex: '#E0A422' },
-          { name: 'Burnt Orange', hex: '#C45324' },
-          { name: 'Deep Espresso', hex: '#3B2318' },
-          { name: 'Warm Ivory', hex: '#F6EFE1' },
-          { name: 'Copper', hex: '#B05B3B' },
-          { name: 'Mahogany', hex: '#5E2420' },
-          { name: 'Turquoise', hex: '#1F9E96' },
-        ],
-        avoid: [
-          { name: 'Pale Pastel Grey', hex: '#D4D7DA', reason: 'Looks chalky against rich warmth' },
-          { name: 'Dusty Lavender', hex: '#B8A9C9', reason: 'Mutes your natural golden vibrancy' },
-          { name: 'Icy Baby Blue', hex: '#C2DFF0', reason: 'Too cold and pale for rich autumn' },
-          { name: 'Washed-out Beige', hex: '#DDD0BF', reason: 'Lacks warmth — wear warm ivory instead' },
-        ],
-        metals: [
-          { name: 'Rich Yellow Gold', note: 'Absolutely radiant on warm deep skin' },
-          { name: 'Hammered Copper', note: 'Bold artisanal warmth' },
-          { name: 'Amber Tortoiseshell', note: 'Echoes golden skin highlights' },
-        ],
-        fabrics: [
-          { name: 'Raw Silk & Brocade', note: 'Luxurious glow for saffron & copper' },
-          { name: 'Heavy Linen & Suede', note: 'Grounds burnt orange & espresso' },
-          { name: 'Warm Statement Prints', note: 'Bold earthy motifs look regal' },
-        ]
-      },
-      'Deep_Neutral': {
-        season: 'Deep Autumn / Winter',
-        tip: 'Crisp ivory, deep burgundy, teal jewel, and rich chocolate strike an effortless balance of depth and sophistication.',
-        best: [
-          { name: 'Crisp Ivory', hex: '#F7F3EA' },
-          { name: 'Deep Burgundy', hex: '#5C1E2B' },
-          { name: 'Teal Jewel', hex: '#195E63' },
-          { name: 'Rich Chocolate', hex: '#42281D' },
-          { name: 'Slate Charcoal', hex: '#353A40' },
-          { name: 'Royal Blue', hex: '#224488' },
-          { name: 'Warm Taupe', hex: '#8F7E71' },
-          { name: 'Emerald', hex: '#13664A' },
-        ],
-        avoid: [
-          { name: 'Muddy Khaki', hex: '#8B8169', reason: 'Lacks vibrancy against deep clarity' },
-          { name: 'Pale Pink', hex: '#F5D0D6', reason: 'Too chalky and low-contrast' },
-          { name: 'Ashen Grey', hex: '#AEB3B7', reason: 'Can leave skin looking flat' },
-          { name: 'Neon Yellow', hex: '#EEFF33', reason: 'Harshly distracts from rich balance' },
-        ],
-        metals: [
-          { name: 'Gold & Silver Duo', note: 'Both gleam beautifully against neutral depth' },
-          { name: 'Champagne Gold', note: 'Refined understated luxury' },
-          { name: 'Classic Dark Frames', note: 'Timeless everyday structure' },
-        ],
-        fabrics: [
-          { name: 'Smooth Wool & Cashmere', note: 'Polished depth for burgundy & teal' },
-          { name: 'Crisp Cotton & Twill', note: 'Sharp contrast in crisp ivory' },
-          { name: 'Minimalist Luxe Layers', note: 'Clean silhouettes let colors speak' },
-        ]
-      },
-      'Deep_Olive': {
-        season: 'Deep Golden Olive',
-        tip: 'Luminous contrasts like warm ivory, rust copper, royal cobalt, deep wine, and burnished gold elevate your deep golden olive tone.',
-        best: [
-          { name: 'Warm Ivory', hex: '#F4EDE0' },
-          { name: 'Rust Copper', hex: '#A84A2D' },
-          { name: 'Royal Cobalt', hex: '#1F4B99' },
-          { name: 'Deep Wine', hex: '#591F2C' },
-          { name: 'Burnished Gold', hex: '#B88D38' },
-          { name: 'Midnight Black', hex: '#161618' },
-          { name: 'Spice Terracotta', hex: '#A94F35' },
-          { name: 'Deep Teal', hex: '#185459' },
-        ],
-        avoid: [
-          { name: 'Chalky Pastel Blue', hex: '#C5DCEB', reason: 'Looks washed out against olive depth' },
-          { name: 'Cool Silver Grey', hex: '#B5BCC2', reason: 'Can introduce an ashy cast' },
-          { name: 'Pale Beige', hex: '#DFD2C2', reason: 'Too muted — warm ivory glows more' },
-          { name: 'Washed Lavender', hex: '#C4B5D6', reason: 'Clashes with golden olive richness' },
-        ],
-        metals: [
-          { name: 'Burnished Gold', note: 'Signature match — rich and warm' },
-          { name: 'Copper / Antique Brass', note: 'Harmonizes with golden olive glow' },
-          { name: 'Obsidian Black Frames', note: 'Sleek modern contrast' },
-        ],
-        fabrics: [
-          { name: 'Satin, Silk & Velvet', note: 'Elevates deep wine and royal cobalt' },
-          { name: 'Structured Heavy Linen', note: 'Crisp edge for warm ivory & rust' },
-          { name: 'Rich Textured Knits', note: 'Adds dimension to midnight black' },
-        ]
+        metals: ['Antique Gold', 'Bronze', 'Matte Brass'],
+        fabrics: ['Textured Weaves', 'Washed Twill', 'Tone-on-Tone Solids']
       }
     };
 
-    // ==================== STATE ====================
-    let state = {
-      skinToneId: 'medium-wheatish',
+    const state = {
+      skinTone: SKIN_TONES[6],
       undertone: 'Warm',
       stylePref: 'Unisex',
       occasion: 'All',
       showSavedOnly: false,
-      shuffleOffset: 0,
       savedLooks: [],
-      uploadedPhotoDataUrl: null,
-      quizAnswers: { veins: null, metal: null }
+      quiz: { veins: null, metal: null },
+      uploadedPhotoUrl: null,
+      shuffleSeed: 0
     };
 
-    // ==================== INIT ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderSkinToneSwatches();
-      renderUndertoneCards();
-      updateStyleButtons();
-      renderAll();
-      setupUploadListeners();
-      switchTab('scan');
-    });
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem('tonefit_state_v1');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.skinToneId = parsed.skinToneId || state.skinToneId;
-          state.undertone = parsed.undertone || state.undertone;
-          state.stylePref = parsed.stylePref || state.stylePref;
-          state.savedLooks = Array.isArray(parsed.savedLooks) ? parsed.savedLooks : [];
-        }
-      } catch (e) {}
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      return {
+        r: parseInt(clean.substring(0, 2), 16),
+        g: parseInt(clean.substring(2, 4), 16),
+        b: parseInt(clean.substring(4, 6), 16)
+      };
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem('tonefit_state_v1', JSON.stringify({
-          skinToneId: state.skinToneId,
-          undertone: state.undertone,
-          stylePref: state.stylePref,
-          savedLooks: state.savedLooks
-        }));
-      } catch (e) {}
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const label = document.getElementById('toast-msg');
+      label.textContent = msg;
+      toast.classList.remove('hidden-toast');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden-toast'), 2200);
     }
 
-    function getCurrentSkinTone() {
-      return SKIN_TONES.find(t => t.id === state.skinToneId) || SKIN_TONES[6];
-    }
-
-    function getSkinGroupKey() {
-      const skin = getCurrentSkinTone();
-      if (skin.group === 'Fair & Light') return 'Fair';
-      if (skin.group === 'Medium & Olive') return 'Medium';
-      return 'Deep';
-    }
-
-    function getCurrentPalette() {
-      const key = `${getSkinGroupKey()}_${state.undertone}`;
-      return PALETTES[key] || PALETTES['Medium_Warm'];
-    }
-
-    // ==================== NAVIGATION ====================
-    function switchTab(tabId) {
+    function switchTab(tabName) {
       document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
-      const target = document.getElementById(`tab-${tabId}`);
+      const target = document.getElementById('tab-' + tabName);
       if (target) target.classList.add('active');
 
-      // Desktop nav pills
-      document.querySelectorAll('.nav-pill').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.classList.add('bg-forest', 'text-white');
-          btn.classList.remove('text-taupe', 'hover:text-charcoal');
-        } else {
-          btn.classList.remove('bg-forest', 'text-white');
-          btn.classList.add('text-taupe', 'hover:text-charcoal');
-        }
-      });
-
-      // Mobile bottom nav
       document.querySelectorAll('.mob-nav').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.classList.add('text-forest', 'bg-sand-light');
-          btn.classList.remove('text-taupe');
-        } else {
-          btn.classList.remove('text-forest', 'bg-sand-light');
-          btn.classList.add('text-taupe');
-        }
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-forest', active);
+        btn.classList.toggle('bg-sand-light', active);
+        btn.classList.toggle('text-taupe', !active);
       });
 
-      if (tabId === 'palette') renderPaletteTab();
-      if (tabId === 'outfits') renderOutfitsTab();
-      if (tabId === 'check') {
-        const skin = getCurrentSkinTone();
-        document.getElementById('qc-skin-circle').style.backgroundColor = skin.hex;
-        runQuickCheck(document.getElementById('quick-color-picker').value);
-      }
-
+      if (tabName === 'palette') renderPaletteTab();
+      if (tabName === 'outfits') renderOutfitsTab();
+      if (tabName === 'check') updateQuickCheckSkin();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function resetAndScan() {
-      clearUploadedPhoto();
-      switchTab('scan');
-      setTimeout(() => {
-        document.getElementById('analyzer-section').scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-
-    // ==================== RENDER: SCAN TAB ====================
     function renderSkinToneSwatches() {
       const container = document.getElementById('skin-tone-groups');
       const groups = ['Fair & Light', 'Medium & Olive', 'Tan, Brown & Deep'];
-      container.innerHTML = groups.map(groupName => {
-        const items = SKIN_TONES.filter(t => t.group === groupName);
+      container.innerHTML = groups.map(group => {
+        const items = SKIN_TONES.filter(s => s.group === group);
         return `
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-taupe mb-2">${groupName}</p>
-            <div class="grid grid-cols-2 gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-taupe mb-2">${group}</p>
+            <div class="grid grid-cols-4 gap-2.5">
               ${items.map(tone => {
-                const selected = tone.id === state.skinToneId;
+                const selected = state.skinTone.id === tone.id ? 'swatch-selected' : '';
                 return `
-                  <button onclick="selectSkinTone('${tone.id}')" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition ${selected ? 'border-forest bg-sand-light/60' : 'border-borderSoft bg-alabaster hover:bg-white'}">
-                    <span class="relative w-8 h-8 rounded-full shrink-0 border border-white shadow-sm swatch-ring ${selected ? 'swatch-selected' : ''}" style="background-color:${tone.hex};">
-                      ${selected ? `<svg class="w-3.5 h-3.5 text-white drop-shadow absolute inset-0 m-auto" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
-                    </span>
-                    <div class="min-w-0">
-                      <p class="text-xs font-medium text-charcoal truncate">${tone.name}</p>
-                      <p class="text-[10px] text-taupe font-mono">${tone.hex}</p>
-                    </div>
+                  <button type="button" onclick="selectSkinTone('${tone.id}')" class="flex flex-col items-center gap-1.5 p-1.5 rounded-xl border border-borderSoft bg-alabaster/70 hover:bg-sand-light/60 transition">
+                    <span class="w-9 h-9 rounded-full border border-black/10 swatch-ring ${selected}" style="background-color: ${tone.hex};"></span>
+                    <span class="text-[10px] font-medium text-charcoal leading-tight text-center line-clamp-1">${tone.name}</span>
                   </button>
                 `;
               }).join('')}
@@ -1080,492 +707,346 @@
           </div>
         `;
       }).join('');
-
-      const active = getCurrentSkinTone();
-      document.getElementById('sampled-dot').style.backgroundColor = active.hex;
-      document.getElementById('sampled-label').textContent = active.name;
-      document.getElementById('sampled-sub').textContent = `${active.group} • ${active.hex}`;
     }
 
     function selectSkinTone(id) {
-      state.skinToneId = id;
-      saveState();
+      const found = SKIN_TONES.find(s => s.id === id);
+      if (!found) return;
+      state.skinTone = found;
+      document.getElementById('sampled-dot').style.backgroundColor = found.hex;
+      document.getElementById('sampled-label').textContent = found.name;
+      document.getElementById('sampled-sub').textContent = `${found.group} • ${found.hex}`;
       renderSkinToneSwatches();
-      renderPaletteTab();
-      renderOutfitsTab();
+      updateQuickCheckSkin();
     }
 
-    function renderUndertoneCards() {
+    function renderUndertones() {
       const grid = document.getElementById('undertone-grid');
       grid.innerHTML = UNDERTONES.map(u => {
-        const selected = u.id === state.undertone;
+        const active = state.undertone === u.id;
         return `
-          <button onclick="selectUndertone('${u.id}')" class="p-4 rounded-2xl border text-left transition ${selected ? 'border-forest bg-forest text-white shadow-soft' : 'border-borderSoft bg-alabaster text-charcoal hover:bg-white'}">
-            <div class="flex items-center justify-between mb-1">
-              <span class="font-semibold text-sm">${u.label}</span>
-              ${selected ? `<svg class="w-4 h-4 text-sand" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+          <button type="button" onclick="selectUndertone('${u.id}')" class="text-left p-3 rounded-xl border transition ${active ? 'border-forest bg-sand-light shadow-soft' : 'border-borderSoft bg-alabaster hover:bg-sand-light/50'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal">${u.label}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${active ? 'bg-forest' : 'bg-sand'}"></span>
             </div>
-            <p class="text-xs ${selected ? 'text-white/80' : 'text-taupe'} leading-snug">${u.hint}</p>
+            <p class="text-[10px] text-taupe mt-1 leading-snug">${u.hint}</p>
           </button>
         `;
       }).join('');
     }
 
-    function selectUndertone(id) {
-      state.undertone = id;
-      saveState();
-      renderUndertoneCards();
-      renderPaletteTab();
-      renderOutfitsTab();
+    function selectUndertone(val) {
+      state.undertone = val;
+      renderUndertones();
     }
 
     function toggleQuiz() {
       document.getElementById('undertone-quiz').classList.toggle('hidden');
     }
 
-    function answerQuiz(q, val) {
-      state.quizAnswers[q] = val;
-      document.querySelectorAll(`.quiz-btn[data-q="${q}"]`).forEach(btn => {
-        if (btn.dataset.v === val) {
-          btn.classList.add('bg-forest', 'text-white', 'border-forest');
-          btn.classList.remove('bg-white', 'border-borderSoft');
-        } else {
-          btn.classList.remove('bg-forest', 'text-white', 'border-forest');
-          btn.classList.add('bg-white', 'border-borderSoft');
-        }
+    function answerQuiz(q, v) {
+      state.quiz[q] = v;
+      document.querySelectorAll(`.quiz-btn[data-q="${q}"]`).forEach(b => {
+        const isSel = b.dataset.v === v;
+        b.classList.toggle('bg-forest', isSel);
+        b.classList.toggle('text-white', isSel);
+        b.classList.toggle('border-forest', isSel);
       });
 
-      const { veins, metal } = state.quizAnswers;
+      const { veins, metal } = state.quiz;
       if (veins && metal) {
-        let result = 'Neutral';
-        if (veins === 'green' && metal === 'gold') result = 'Warm';
-        else if (veins === 'blue' && metal === 'silver') result = 'Cool';
-        else if (veins === 'green' && metal === 'both') result = 'Olive';
-        else if (veins === 'mix' && metal === 'gold') result = 'Warm';
-        else if (veins === 'mix' && metal === 'silver') result = 'Cool';
-        else result = 'Neutral';
-
-        selectUndertone(result);
-        showToast(`Quiz match: ${result} undertone selected!`);
+        let inferred = 'Neutral';
+        if (veins === 'green' && metal === 'gold') inferred = 'Warm';
+        else if (veins === 'blue' && metal === 'silver') inferred = 'Cool';
+        else if (veins === 'green' && metal === 'both') inferred = 'Olive';
+        else if (veins === 'mix' || metal === 'both') inferred = 'Neutral';
+        else if (metal === 'gold') inferred = 'Warm';
+        else if (metal === 'silver') inferred = 'Cool';
+        selectUndertone(inferred);
+        showToast(`Matched ${inferred} undertone`);
       }
     }
 
     function setStylePref(pref) {
       state.stylePref = pref;
-      saveState();
-      updateStyleButtons();
-      renderOutfitsTab();
-    }
-
-    function updateStyleButtons() {
       document.querySelectorAll('.style-btn').forEach(btn => {
-        if (btn.dataset.style === state.stylePref) {
-          btn.classList.add('bg-forest', 'text-white', 'border-forest');
-          btn.classList.remove('bg-alabaster', 'text-charcoal', 'border-borderSoft');
-        } else {
-          btn.classList.remove('bg-forest', 'text-white', 'border-forest');
-          btn.classList.add('bg-alabaster', 'text-charcoal', 'border-borderSoft');
-        }
+        const active = btn.dataset.style === pref;
+        btn.classList.toggle('bg-forest', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-forest', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-charcoal', !active);
       });
     }
 
-    function revealPalette() {
-      switchTab('palette');
-      showToast('Your personal color palette is ready!');
-    }
-
-    // ==================== PHOTO UPLOAD & CANVAS SAMPLING ====================
-    function setupUploadListeners() {
-      const dropzone = document.getElementById('upload-dropzone');
-      const input = document.getElementById('skin-photo-input');
-      const canvas = document.getElementById('skin-canvas');
-
-      dropzone.addEventListener('click', () => input.click());
-      dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('border-forest'); });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-forest'));
-      dropzone.addEventListener('drop', e => {
-        e.preventDefault();
-        dropzone.classList.remove('border-forest');
-        if (e.dataTransfer.files[0]) loadPhotoToCanvas(e.dataTransfer.files[0]);
-      });
-
-      input.addEventListener('change', e => {
-        if (e.target.files[0]) loadPhotoToCanvas(e.target.files[0]);
-      });
-
-      canvas.addEventListener('click', e => samplePixelFromCanvas(e, canvas));
-    }
-
-    function loadPhotoToCanvas(file) {
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
-        state.uploadedPhotoDataUrl = ev.target.result;
+      reader.onload = function(evt) {
         const img = new Image();
-        img.onload = () => {
+        img.onload = function() {
           const canvas = document.getElementById('skin-canvas');
           const ctx = canvas.getContext('2d');
-          const maxW = 600;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
+          canvas.width = img.width;
+          canvas.height = img.height;
+          ctx.drawImage(img, 0, 0);
+          state.uploadedPhotoUrl = evt.target.result;
           document.getElementById('upload-dropzone').classList.add('hidden');
           document.getElementById('canvas-wrapper').classList.remove('hidden');
           document.getElementById('clear-photo-btn').classList.remove('hidden');
-
-          // Show in Live Drape too
-          const drapePhoto = document.getElementById('drape-user-photo');
-          drapePhoto.src = state.uploadedPhotoDataUrl;
-          drapePhoto.classList.remove('hidden');
+          const drapeImg = document.getElementById('drape-user-photo');
+          drapeImg.src = evt.target.result;
+          drapeImg.classList.remove('hidden');
+          showToast('Tap your skin on the photo');
         };
-        img.src = ev.target.result;
+        img.src = evt.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    function sampleCanvasColor(e) {
+      const canvas = document.getElementById('skin-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = Math.max(0, Math.min(canvas.width - 1, Math.floor((e.clientX - rect.left) * scaleX)));
+      const y = Math.max(0, Math.min(canvas.height - 1, Math.floor((e.clientY - rect.top) * scaleY)));
+
+      const pixel = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
+      const hex = '#' + [pixel[0], pixel[1], pixel[2]].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+      const indicator = document.getElementById('sample-indicator');
+      indicator.style.left = `${e.clientX - rect.left}px`;
+      indicator.style.top = `${e.clientY - rect.top}px`;
+      indicator.classList.remove('hidden');
+
+      let nearest = SKIN_TONES[0];
+      let bestDist = Infinity;
+      const sRgb = hexToRgb(hex);
+      SKIN_TONES.forEach(t => {
+        const tRgb = hexToRgb(t.hex);
+        const dist = Math.hypot(sRgb.r - tRgb.r, sRgb.g - tRgb.g, sRgb.b - tRgb.b);
+        if (dist < bestDist) {
+          bestDist = dist;
+          nearest = t;
+        }
+      });
+
+      state.skinTone = { ...nearest, hex };
+      document.getElementById('sampled-dot').style.backgroundColor = hex;
+      document.getElementById('sampled-label').textContent = `${nearest.name} (${hex})`;
+      document.getElementById('sampled-sub').textContent = `${nearest.group} • Nearest: ${nearest.name}`;
+      renderSkinToneSwatches();
+      updateQuickCheckSkin();
+      showToast(`Sampled ${hex}`);
+    }
+
     function clearUploadedPhoto() {
-      state.uploadedPhotoDataUrl = null;
+      state.uploadedPhotoUrl = null;
+      document.getElementById('skin-photo-input').value = '';
       document.getElementById('upload-dropzone').classList.remove('hidden');
       document.getElementById('canvas-wrapper').classList.add('hidden');
       document.getElementById('clear-photo-btn').classList.add('hidden');
       document.getElementById('sample-indicator').classList.add('hidden');
-      document.getElementById('drape-user-photo').classList.add('hidden');
-      document.getElementById('skin-photo-input').value = '';
+      const drapeImg = document.getElementById('drape-user-photo');
+      drapeImg.classList.add('hidden');
+      drapeImg.src = '';
     }
 
-    function samplePixelFromCanvas(e, canvas) {
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      const ctx = canvas.getContext('2d');
-      const [r, g, b] = ctx.getImageData(Math.floor(x), Math.floor(y), 1, 1).data;
-      const sampledHex = rgbToHex(r, g, b);
-
-      // Position visual dot
-      const ind = document.getElementById('sample-indicator');
-      ind.style.left = `${((e.clientX - rect.left) / rect.width) * 100}%`;
-      ind.style.top = `${((e.clientY - rect.top) / rect.height) * 100}%`;
-      ind.style.backgroundColor = sampledHex;
-      ind.classList.remove('hidden');
-
-      // Find closest of 12 skin tones
-      let closest = SKIN_TONES[0];
-      let minDist = Infinity;
-      SKIN_TONES.forEach(t => {
-        const rgb = hexToRgb(t.hex);
-        const dist = Math.hypot(r - rgb.r, g - rgb.g, b - rgb.b);
-        if (dist < minDist) {
-          minDist = dist;
-          closest = t;
-        }
-      });
-
-      selectSkinTone(closest.id);
-      showToast(`Matched closest shade: ${closest.name}`);
+    function resetAndScan() {
+      state.skinTone = SKIN_TONES[6];
+      state.undertone = 'Warm';
+      state.stylePref = 'Unisex';
+      state.occasion = 'All';
+      state.showSavedOnly = false;
+      state.quiz = { veins: null, metal: null };
+      clearUploadedPhoto();
+      selectSkinTone('medium-wheatish');
+      renderUndertones();
+      setStylePref('Unisex');
+      switchTab('scan');
+      showToast('Reset to default');
     }
 
-    // ==================== RENDER: MY PALETTE TAB ====================
-    function renderAll() {
-      renderPaletteTab();
-      renderOutfitsTab();
+    function revealPalette() {
+      switchTab('palette');
     }
 
     function renderPaletteTab() {
-      const skin = getCurrentSkinTone();
-      const pal = getCurrentPalette();
-
-      document.getElementById('profile-season-badge').textContent = pal.season;
+      const p = BASE_PALETTES[state.undertone] || BASE_PALETTES.Warm;
+      document.getElementById('profile-season-badge').textContent = p.season;
       document.getElementById('profile-undertone-badge').textContent = `${state.undertone} Undertone`;
       document.getElementById('profile-style-badge').textContent = state.stylePref;
-      document.getElementById('profile-skin-swatch').style.backgroundColor = skin.hex;
-      document.getElementById('profile-skin-name').textContent = skin.name;
-      document.getElementById('profile-skin-hex').textContent = skin.hex;
-      document.getElementById('profile-tip').textContent = pal.tip;
+      document.getElementById('profile-skin-swatch').style.backgroundColor = state.skinTone.hex;
+      document.getElementById('profile-skin-name').textContent = state.skinTone.name;
+      document.getElementById('profile-skin-hex').textContent = state.skinTone.hex;
+      document.getElementById('profile-tip').textContent = p.tip;
+      document.getElementById('drape-skin-circle').style.backgroundColor = state.skinTone.hex;
 
-      // Update Live Drape base
-      document.getElementById('drape-skin-circle').style.backgroundColor = skin.hex;
-      updateDrape(pal.best[0].name, pal.best[0].hex);
-
-      // Best Colors Grid
-      document.getElementById('best-colors-grid').innerHTML = pal.best.map(c => `
-        <button onclick="handleSwatchClick('${c.name}','${c.hex}', true)" class="group text-left p-3 rounded-2xl border border-borderSoft bg-alabaster hover:bg-white hover:shadow-soft transition">
-          <div class="w-full h-20 rounded-xl mb-2.5 border border-black/5 relative" style="background-color:${c.hex};">
-            <span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-white/90 text-sage flex items-center justify-center shadow-sm">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            </span>
+      const bestGrid = document.getElementById('best-colors-grid');
+      bestGrid.innerHTML = p.best.map(c => `
+        <button type="button" onclick="applyDrape('${c.name}', '${c.hex}')" class="flex items-center gap-2.5 p-2 rounded-xl border border-borderSoft bg-alabaster hover:bg-sand-light/60 text-left transition">
+          <span class="w-8 h-8 rounded-lg border border-black/10 shrink-0" style="background-color: ${c.hex};"></span>
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-charcoal truncate">${c.name}</p>
+            <p class="text-[10px] text-taupe font-mono">${c.hex}</p>
           </div>
-          <p class="text-sm font-medium text-charcoal truncate">${c.name}</p>
-          <p class="text-xs text-taupe font-mono mt-0.5">${c.hex}</p>
         </button>
       `).join('');
 
-      // Avoid Colors Grid
-      document.getElementById('avoid-colors-grid').innerHTML = pal.avoid.map(c => `
-        <button onclick="handleSwatchClick('${c.name}','${c.hex}', false)" class="text-left p-3 rounded-2xl border border-borderSoft bg-alabaster hover:bg-white transition">
-          <div class="w-full h-16 rounded-xl mb-2.5 border border-black/5 relative" style="background-color:${c.hex};">
-            <span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-white/90 text-terracotta flex items-center justify-center shadow-sm">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </span>
+      const avoidGrid = document.getElementById('avoid-colors-grid');
+      avoidGrid.innerHTML = p.avoid.map(c => `
+        <button type="button" onclick="applyDrape('${c.name}', '${c.hex}')" class="flex items-center gap-2.5 p-2 rounded-xl border border-borderSoft bg-alabaster/70 hover:bg-sand-light/40 text-left transition">
+          <span class="w-8 h-8 rounded-lg border border-black/10 shrink-0" style="background-color: ${c.hex};"></span>
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-charcoal truncate">${c.name}</p>
+            <p class="text-[10px] text-taupe font-mono">${c.hex}</p>
           </div>
-          <p class="text-sm font-medium text-charcoal truncate">${c.name}</p>
-          <p class="text-[11px] text-taupe leading-snug mt-0.5">${c.reason}</p>
         </button>
       `).join('');
 
-      // Metals & Fabrics
-      document.getElementById('metals-list').innerHTML = pal.metals.map(m => `
-        <div class="flex items-start gap-3 p-3 rounded-xl bg-alabaster border border-borderSoft">
-          <span class="w-2.5 h-2.5 rounded-full bg-forest mt-1.5 shrink-0"></span>
-          <div>
-            <p class="text-sm font-semibold text-charcoal">${m.name}</p>
-            <p class="text-xs text-taupe">${m.note}</p>
-          </div>
-        </div>
+      document.getElementById('metals-list').innerHTML = p.metals.map(m => `
+        <div class="text-xs text-charcoal bg-alabaster border border-borderSoft rounded-lg px-3 py-2">${m}</div>
       `).join('');
 
-      document.getElementById('fabrics-list').innerHTML = pal.fabrics.map(f => `
-        <div class="flex items-start gap-3 p-3 rounded-xl bg-alabaster border border-borderSoft">
-          <span class="w-2.5 h-2.5 rounded-full bg-sand mt-1.5 shrink-0"></span>
-          <div>
-            <p class="text-sm font-semibold text-charcoal">${f.name}</p>
-            <p class="text-xs text-taupe">${f.note}</p>
-          </div>
-        </div>
+      document.getElementById('fabrics-list').innerHTML = p.fabrics.map(f => `
+        <div class="text-xs text-charcoal bg-alabaster border border-borderSoft rounded-lg px-3 py-2">${f}</div>
       `).join('');
+
+      if (p.best[0]) applyDrape(p.best[0].name, p.best[0].hex);
     }
 
-    function handleSwatchClick(name, hex, copyHex) {
-      updateDrape(name, hex);
-      if (copyHex) {
-        copyText(hex, `Copied ${name} (${hex})`);
-      } else {
-        showToast(`Previewing ${name} in Live Drape`);
-      }
-    }
-
-    function updateDrape(name, hex) {
+    function applyDrape(name, hex) {
       document.getElementById('drape-frame').style.backgroundColor = hex;
       document.getElementById('drape-badge').textContent = `${name} • ${hex}`;
       document.getElementById('drape-active-name').textContent = name;
     }
 
     function copyPaletteSummary() {
-      const skin = getCurrentSkinTone();
-      const pal = getCurrentPalette();
-      const colors = pal.best.slice(0, 5).map(c => `${c.name} (${c.hex})`).join(', ');
-      const text = `ToneFit Palette — ${skin.name} | ${state.undertone} Undertone (${pal.season})\nBest Colors: ${colors}\nBest Metal: ${pal.metals[0].name}`;
-      copyText(text, 'Palette summary copied!');
+      const p = BASE_PALETTES[state.undertone] || BASE_PALETTES.Warm;
+      const colors = p.best.map(c => `${c.name} (${c.hex})`).join(', ');
+      const text = `ToneFit Palette — ${state.skinTone.name} | ${state.undertone} (${p.season}) | Best: ${colors}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast('Palette copied');
     }
 
     function downloadPaletteCard() {
       const canvas = document.getElementById('export-canvas');
       const ctx = canvas.getContext('2d');
-      const skin = getCurrentSkinTone();
-      const pal = getCurrentPalette();
+      const p = BASE_PALETTES[state.undertone] || BASE_PALETTES.Warm;
 
-      // Background
       ctx.fillStyle = '#FAF9F6';
-      ctx.fillRect(0, 0, 1080, 1920);
-
-      // Subtle inner border
-      ctx.strokeStyle = '#EAE6E0';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(60, 60, 960, 1800);
-
-      // Header
-      ctx.fillStyle = '#2C3E35';
-      ctx.font = 'bold 54px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('ToneFit', 540, 200);
-
-      ctx.fillStyle = '#6E6A65';
-      ctx.font = '32px Inter, sans-serif';
-      ctx.fillText('PERSONAL COLOR CARD', 540, 260);
-
-      // Skin tone circle
-      ctx.beginPath();
-      ctx.arc(540, 460, 120, 0, Math.PI * 2);
-      ctx.fillStyle = skin.hex;
-      ctx.fill();
-      ctx.lineWidth = 10;
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.stroke();
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = '#1C1C1C';
-      ctx.font = 'bold 56px Georgia, serif';
-      ctx.fillText(pal.season, 540, 670);
+      ctx.font = 'bold 72px serif';
+      ctx.fillText('ToneFit', 90, 170);
 
       ctx.fillStyle = '#6E6A65';
-      ctx.font = '36px Inter, sans-serif';
-      ctx.fillText(`${skin.name} • ${state.undertone} Undertone`, 540, 730);
+      ctx.font = '32px sans-serif';
+      ctx.fillText(`${state.skinTone.name} • ${state.undertone} Undertone (${p.season})`, 90, 235);
 
-      // Top 5 Swatches
-      const top5 = pal.best.slice(0, 5);
-      let y = 850;
-      top5.forEach(c => {
+      ctx.fillStyle = state.skinTone.hex;
+      ctx.beginPath();
+      ctx.arc(150, 360, 60, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.best.slice(0, 8).forEach((swatch, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const x = 90 + col * 470;
+        const y = 490 + row * 190;
         ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(140, y, 800, 120);
-        ctx.strokeStyle = '#EAE6E0';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(140, y, 800, 120);
-
-        ctx.fillStyle = c.hex;
-        ctx.fillRect(160, y + 18, 84, 84);
-
-        ctx.textAlign = 'left';
+        ctx.fillRect(x, y, 430, 150);
+        ctx.fillStyle = swatch.hex;
+        ctx.fillRect(x + 20, y + 25, 100, 100);
         ctx.fillStyle = '#1C1C1C';
-        ctx.font = 'bold 34px Inter, sans-serif';
-        ctx.fillText(c.name, 275, y + 58);
-
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText(swatch.name, x + 140, y + 68);
         ctx.fillStyle = '#6E6A65';
-        ctx.font = '28px monospace';
-        ctx.fillText(c.hex, 275, y + 96);
-        y += 145;
+        ctx.font = '22px monospace';
+        ctx.fillText(swatch.hex, x + 140, y + 105);
       });
 
-      // Best Metal Footer
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#2C3E35';
-      ctx.font = 'bold 34px Inter, sans-serif';
-      ctx.fillText(`Best Metal: ${pal.metals[0].name}`, 540, 1680);
-
-      ctx.fillStyle = '#6E6A65';
-      ctx.font = '28px Inter, sans-serif';
-      ctx.fillText('ToneFit — Smart Color Analysis', 540, 1790);
-
       const link = document.createElement('a');
-      link.download = `ToneFit-${pal.season.replace(/\s+/g,'-')}.png`;
+      link.download = 'tonefit-palette.png';
       link.href = canvas.toDataURL('image/png');
       link.click();
-      showToast('Palette Card downloaded!');
+      showToast('Saved palette card');
     }
 
-    // ==================== RENDER: OUTFITS TAB ====================
-    function generateOutfits() {
-      const pal = getCurrentPalette();
-      const b = pal.best;
-      const o = state.shuffleOffset;
-      const isWomen = state.stylePref === 'Womenswear';
-
-      const templates = [
-        {
-          id: `o1-${state.undertone}`,
-          occ: 'Daily Casual',
-          title: 'Effortless Everyday',
-          top: { label: isWomen ? 'Relaxed Knit Top' : 'Quarter-Zip Polo', color: b[(0 + o) % b.length] },
-          bottom: { label: isWomen ? 'High-Waist Trousers' : 'Tailored Chinos', color: b[(3 + o) % b.length] },
-          shoes: { label: isWomen ? 'Minimal Loafers' : 'Clean Sneakers', color: b[(4 + o) % b.length] }
-        },
-        {
-          id: `o2-${state.undertone}`,
-          occ: 'Formal / Office',
-          title: 'Modern Editorial',
-          top: { label: isWomen ? 'Structured Blazer' : 'Crisp Oxford Shirt', color: b[(3 + o) % b.length] },
-          bottom: { label: isWomen ? 'Straight Slacks' : 'Pleated Trousers', color: b[(0 + o) % b.length] },
-          shoes: { label: isWomen ? 'Block Heels' : 'Leather Derbies', color: b[(4 + o) % b.length] }
-        },
-        {
-          id: `o3-${state.undertone}`,
-          occ: 'Party / Festive',
-          title: 'Evening Statement',
-          top: { label: isWomen ? 'Silk Midi Dress' : 'Band Collar Kurta', color: b[(1 + o) % b.length] },
-          bottom: { label: isWomen ? 'Shawl / Wrap' : 'Fitted Bottoms', color: b[(2 + o) % b.length] },
-          shoes: { label: isWomen ? 'Metallic Strappy' : 'Suede Loafers', color: b[(4 + o) % b.length] }
-        },
-        {
-          id: `o4-${state.undertone}`,
-          occ: 'Winter Look',
-          title: 'Layered Warmth',
-          top: { label: 'Wool Overcoat / Knit', color: b[(5 + o) % b.length] },
-          bottom: { label: 'Dark Denim / Corduroy', color: b[(0 + o) % b.length] },
-          shoes: { label: 'Chelsea Boots', color: b[(4 + o) % b.length] }
-        },
-        {
-          id: `o5-${state.undertone}`,
-          occ: 'Daily Casual',
-          title: 'Weekend Coffee Run',
-          top: { label: 'Oversized Linen Shirt', color: b[(6 + o) % b.length] },
-          bottom: { label: 'Relaxed Cargo Pants', color: b[(7 + o) % b.length] },
-          shoes: { label: 'Neutral Trainers', color: b[(3 + o) % b.length] }
-        },
-        {
-          id: `o6-${state.undertone}`,
-          occ: 'Formal / Office',
-          title: 'Boardroom Sharp',
-          top: { label: 'Merino Turtleneck', color: b[(4 + o) % b.length] },
-          bottom: { label: 'Tailored Suit Trousers', color: b[(6 + o) % b.length] },
-          shoes: { label: 'Classic Loafers', color: b[(0 + o) % b.length] }
-        }
+    function getOutfitLooks() {
+      const p = BASE_PALETTES[state.undertone] || BASE_PALETTES.Warm;
+      const b = p.best;
+      const baseLooks = [
+        { id: 'look-1', occasion: 'Daily Casual', title: 'Clean Everyday Layer', top: b[1], bottom: b[0], note: 'Balanced everyday pairing with effortless contrast.' },
+        { id: 'look-2', occasion: 'Formal / Office', title: 'Structured Smart Edit', top: b[3], bottom: b[2], note: 'Sharp, composed tones suited for work and meetings.' },
+        { id: 'look-3', occasion: 'Party / Festive', title: 'Evening Depth Pairing', top: b[4], bottom: b[5], note: 'Rich tonal accents that catch warm or evening light.' },
+        { id: 'look-4', occasion: 'Winter Look', title: 'Textured Cold-Weather Set', top: b[6], bottom: b[7], note: 'Layered mid and deep tones built for colder days.' },
       ];
-      return templates;
+      if (state.shuffleSeed % 2 === 1) {
+        return [...baseLooks].reverse();
+      }
+      return baseLooks;
     }
 
     function renderOutfitsTab() {
-      document.getElementById('outfit-profile-label').textContent = `${getCurrentSkinTone().name} • ${state.undertone} • ${state.stylePref}`;
+      document.getElementById('outfit-profile-label').textContent = `${state.skinTone.name} (${state.undertone})`;
       document.getElementById('saved-count').textContent = state.savedLooks.length;
 
-      // Highlight occasion tab
       document.querySelectorAll('.occ-btn').forEach(btn => {
-        if (btn.dataset.occ === state.occasion) {
-          btn.classList.add('bg-forest', 'text-white', 'border-forest');
-          btn.classList.remove('bg-white', 'text-taupe', 'border-borderSoft');
-        } else {
-          btn.classList.remove('bg-forest', 'text-white', 'border-forest');
-          btn.classList.add('bg-white', 'text-taupe', 'border-borderSoft');
-        }
+        const active = btn.dataset.occ === state.occasion;
+        btn.classList.toggle('bg-forest', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-forest', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-charcoal', !active);
       });
 
-      const list = state.showSavedOnly
-        ? state.savedLooks
-        : generateOutfits().filter(item => state.occasion === 'All' || item.occ === state.occasion);
+      let looks = getOutfitLooks();
+      if (state.occasion !== 'All') {
+        looks = looks.filter(l => l.occasion === state.occasion);
+      }
+      if (state.showSavedOnly) {
+        looks = looks.filter(l => state.savedLooks.includes(l.id));
+      }
 
       const grid = document.getElementById('outfits-grid');
-      if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full card p-10 text-center text-sm text-taupe">No looks saved yet. Tap "Save Look" on any outfit to build your wardrobe.</div>`;
+      if (!looks.length) {
+        grid.innerHTML = `<div class="card p-6 text-center text-xs text-taupe">No outfits match this filter yet.</div>`;
         return;
       }
 
-      grid.innerHTML = list.map(look => {
-        const isSaved = state.savedLooks.some(s => s.title === look.title && s.top.color.hex === look.top.color.hex);
+      grid.innerHTML = looks.map(look => {
+        const isSaved = state.savedLooks.includes(look.id);
         return `
-          <div class="card p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-sand-light text-forest">${look.occ}</span>
-                <span class="text-[11px] text-taupe">${state.stylePref}</span>
+          <div class="card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sand-light text-forest">${look.occasion}</span>
+              <button type="button" onclick="toggleSaveLook('${look.id}')" class="text-xs font-medium ${isSaved ? 'text-forest' : 'text-taupe hover:text-charcoal'}">
+                ${isSaved ? 'Saved ✓' : 'Save'}
+              </button>
+            </div>
+            <h3 class="editorial-heading text-lg font-semibold text-charcoal">${look.title}</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-xl border border-borderSoft bg-alabaster flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg border border-black/10 shrink-0" style="background-color: ${look.top.hex};"></span>
+                <div class="min-w-0">
+                  <p class="text-[10px] text-taupe">Top</p>
+                  <p class="text-xs font-medium text-charcoal truncate">${look.top.name}</p>
+                </div>
               </div>
-              <h3 class="editorial-heading text-lg font-semibold text-charcoal mb-4">${look.title}</h3>
-
-              <!-- Stacked Color-Block Outfit -->
-              <div class="space-y-2.5">
-                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-alabaster border border-borderSoft">
-                  <span class="w-10 h-10 rounded-lg border border-black/5 shrink-0" style="background-color:${look.top.color.hex};"></span>
-                  <div class="min-w-0">
-                    <p class="text-[11px] text-taupe uppercase tracking-wide">Top</p>
-                    <p class="text-xs font-semibold text-charcoal truncate">${look.top.color.name} — ${look.top.label}</p>
-                  </div>
-                </div>
-                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-alabaster border border-borderSoft">
-                  <span class="w-10 h-10 rounded-lg border border-black/5 shrink-0" style="background-color:${look.bottom.color.hex};"></span>
-                  <div class="min-w-0">
-                    <p class="text-[11px] text-taupe uppercase tracking-wide">Bottom</p>
-                    <p class="text-xs font-semibold text-charcoal truncate">${look.bottom.color.name} — ${look.bottom.label}</p>
-                  </div>
-                </div>
-                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-alabaster border border-borderSoft">
-                  <span class="w-10 h-10 rounded-lg border border-black/5 shrink-0" style="background-color:${look.shoes.color.hex};"></span>
-                  <div class="min-w-0">
-                    <p class="text-[11px] text-taupe uppercase tracking-wide">Shoes / Accent</p>
-                    <p class="text-xs font-semibold text-charcoal truncate">${look.shoes.color.name} — ${look.shoes.label}</p>
-                  </div>
+              <div class="p-2.5 rounded-xl border border-borderSoft bg-alabaster flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg border border-black/10 shrink-0" style="background-color: ${look.bottom.hex};"></span>
+                <div class="min-w-0">
+                  <p class="text-[10px] text-taupe">Bottom</p>
+                  <p class="text-xs font-medium text-charcoal truncate">${look.bottom.name}</p>
                 </div>
               </div>
             </div>
-
-            <button onclick='saveOrRemoveLook(${JSON.stringify(look)})' class="mt-4 w-full py-2.5 rounded-xl text-xs font-medium border transition ${isSaved ? 'bg-sage/10 text-sage border-sage/30' : 'bg-white text-charcoal border-borderSoft hover:bg-sand-light'}">
-              ${isSaved ? '✓ Saved Look (Tap to remove)' : 'Save Look'}
-            </button>
+            <p class="text-xs text-taupe">${look.note}</p>
           </div>
         `;
       }).join('');
@@ -1573,15 +1054,24 @@
 
     function filterOccasion(occ) {
       state.occasion = occ;
-      state.showSavedOnly = false;
       renderOutfitsTab();
     }
 
     function shuffleOutfits() {
-      state.showSavedOnly = false;
-      state.shuffleOffset = (state.shuffleOffset + 1) % 8;
+      state.shuffleSeed += 1;
       renderOutfitsTab();
-      showToast('Shuffled fresh combinations!');
+      showToast('Shuffled outfit pairings');
+    }
+
+    function toggleSaveLook(id) {
+      if (state.savedLooks.includes(id)) {
+        state.savedLooks = state.savedLooks.filter(x => x !== id);
+        showToast('Removed from saved');
+      } else {
+        state.savedLooks.push(id);
+        showToast('Saved look');
+      }
+      renderOutfitsTab();
     }
 
     function toggleSavedLooks() {
@@ -1589,71 +1079,28 @@
       renderOutfitsTab();
     }
 
-    function saveOrRemoveLook(look) {
-      const idx = state.savedLooks.findIndex(s => s.title === look.title && s.top.color.hex === look.top.color.hex);
-      if (idx > -1) {
-        state.savedLooks.splice(idx, 1);
-        showToast('Removed from saved looks');
-      } else {
-        state.savedLooks.push(look);
-        showToast('Look saved to your wardrobe!');
-      }
-      saveState();
-      renderOutfitsTab();
-    }
-
-    // ==================== QUICK MATCH CHECK (SMART HSL SCORING) ====================
-    function rgbToHsl(r, g, b) {
-      r /= 255; g /= 255; b /= 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      let h = 0, s = 0;
-      const l = (max + min) / 2;
-      if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        switch (max) {
-          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-          case g: h = (b - r) / d + 2; break;
-          case b: h = (r - g) / d + 4; break;
-        }
-        h *= 60;
-      }
-      return { h, s: s * 100, l: l * 100 };
-    }
-
-    function hslDistance(a, b) {
-      const dh = Math.min(Math.abs(a.h - b.h), 360 - Math.abs(a.h - b.h)) / 180;
-      const ds = Math.abs(a.s - b.s) / 100;
-      const dl = Math.abs(a.l - b.l) / 100;
-      return Math.sqrt(dh * dh * 1.4 + ds * ds * 0.9 + dl * dl * 0.8);
+    function updateQuickCheckSkin() {
+      document.getElementById('qc-skin-circle').style.backgroundColor = state.skinTone.hex;
+      const picker = document.getElementById('quick-color-picker');
+      if (picker) runQuickCheck(picker.value);
     }
 
     function runQuickCheck(hex) {
-      document.getElementById('quick-hex-label').textContent = hex.toUpperCase();
-      document.getElementById('qc-garment-circle').style.backgroundColor = hex;
+      const cleanHex = hex.toUpperCase();
+      document.getElementById('quick-hex-label').textContent = cleanHex;
+      document.getElementById('qc-garment-circle').style.backgroundColor = cleanHex;
 
-      const pal = getCurrentPalette();
-      const tRgb = hexToRgb(hex);
-      const tHsl = rgbToHsl(tRgb.r, tRgb.g, tRgb.b);
+      const p = BASE_PALETTES[state.undertone] || BASE_PALETTES.Warm;
+      const gRgb = hexToRgb(cleanHex);
 
-      let minBest = Infinity;
-      pal.best.forEach(c => {
-        const rgb = hexToRgb(c.hex);
-        const d = hslDistance(tHsl, rgbToHsl(rgb.r, rgb.g, rgb.b));
-        if (d < minBest) minBest = d;
+      let minDist = Infinity;
+      p.best.forEach(c => {
+        const bRgb = hexToRgb(c.hex);
+        const d = Math.hypot(gRgb.r - bRgb.r, gRgb.g - bRgb.g, gRgb.b - bRgb.b);
+        if (d < minDist) minDist = d;
       });
 
-      let minTricky = Infinity;
-      pal.avoid.forEach(c => {
-        const rgb = hexToRgb(c.hex);
-        const d = hslDistance(tHsl, rgbToHsl(rgb.r, rgb.g, rgb.b));
-        if (d < minTricky) minTricky = d;
-      });
-
-      let score = Math.round(10 - (minBest * 8.5));
-      if (minTricky < 0.22 && minTricky < minBest) score = Math.min(score, 5);
-      score = Math.max(3, Math.min(10, score));
-
+      const score = Math.max(4, Math.min(10, Math.round(10 - (minDist / 55))));
       const scoreEl = document.getElementById('qc-score');
       const verdictEl = document.getElementById('qc-verdict');
       const reasonEl = document.getElementById('qc-reason');
@@ -1662,51 +1109,49 @@
       if (score >= 8) {
         scoreEl.className = 'editorial-heading text-5xl font-bold text-sage';
         verdictEl.textContent = 'Great Harmony!';
-        reasonEl.textContent = `This shade's hue, saturation, and depth balance naturally with your ${state.undertone} undertone (${pal.season}).`;
+        reasonEl.textContent = `Closely aligns with your ${state.undertone} undertone palette and pairs cleanly with your skin tone.`;
       } else if (score >= 6) {
         scoreEl.className = 'editorial-heading text-5xl font-bold text-forest';
-        verdictEl.textContent = 'Versatile Option';
-        reasonEl.textContent = `Easy to wear—pair it with a contrasting layer or accessory from your Best Colors for extra polish.`;
+        verdictEl.textContent = 'Versatile Match';
+        reasonEl.textContent = `Works well when paired with a neutral or one of your top ${state.undertone} shades.`;
       } else {
         scoreEl.className = 'editorial-heading text-5xl font-bold text-terracotta';
-        verdictEl.textContent = 'Low-Contrast / Tricky Solo';
-        reasonEl.textContent = `On its own, this shade sits outside your ${pal.season} sweet spot. Try wearing it as a bottom piece or layering with one of your Best Colors near your face.`;
+        verdictEl.textContent = 'Bold Contrast';
+        reasonEl.textContent = `Sits further from your core ${state.undertone} shades—best tested as an accent or outer layer.`;
       }
     }
 
-    // ==================== UTILITIES ====================
-    function hexToRgb(hex) {
-      const clean = hex.replace('#', '');
-      const num = parseInt(clean, 16);
-      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    function handleGarmentPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const tempCanvas = document.createElement('canvas');
+          tempCanvas.width = 40;
+          tempCanvas.height = 40;
+          const ctx = tempCanvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 40, 40);
+          const data = ctx.getImageData(15, 15, 10, 10).data;
+          let r = 0, g = 0, b = 0, count = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
+          }
+          const hex = '#' + [r, g, b].map(v => Math.round(v / count).toString(16).padStart(2, '0')).join('').toUpperCase();
+          document.getElementById('quick-color-picker').value = hex;
+          runQuickCheck(hex);
+          showToast(`Detected ${hex}`);
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    function rgbToHex(r, g, b) {
-      return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
-    }
-
-    function copyText(text, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(msg || 'Copied!');
-      } catch (e) {
-        showToast('Could not copy');
-      }
-      document.body.removeChild(ta);
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      t.classList.remove('hidden-toast');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden-toast'), 2400);
-    }
+    renderSkinToneSwatches();
+    renderUndertones();
+    setStylePref('Unisex');
+    switchTab('scan');
   </script>
 </body>
 </html>
