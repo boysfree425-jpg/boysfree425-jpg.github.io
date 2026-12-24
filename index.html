@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ToneFit — Smart Color Analysis & Digital Draping</title>
+  <meta name="description" content="ToneFit helps you discover your skin tone, undertone, and balanced outfit color combinations with a photo color sampler, live swatch drape, and quick match checker." />
+  <title>ToneFit — Smart Color Analysis &amp; Digital Draping</title>
+
   <!-- Google AdSense Verification & Auto Ads Script -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4574224222023124" crossorigin="anonymous"></script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Playfair Display -->
@@ -154,7 +157,7 @@
   <!-- Sticky Minimal Portrait Header -->
   <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-borderSoft">
     <div class="px-4 h-16 flex items-center justify-between">
-      <button onclick="switchTab('scan')" class="flex items-center gap-2 group focus:outline-none">
+      <button type="button" onclick="switchTab('scan')" class="flex items-center gap-2 group focus:outline-none">
         <svg class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ToneFit TF Monogram">
           <path d="M18.2 10.5C18.2 9.4 17.5 8.5 16.5 8.2H22.2V28.5C22.2 31.2 20.6 33.2 18.2 33.6V10.5Z" fill="#2C3E35"/>
           <path d="M18.2 8.2H12.2C8.8 8.2 7 10.8 7 13.6C7 16.2 8.8 18.1 11.4 18.1C12.2 18.1 12.9 17.9 13.4 17.5C11.9 17.2 11 16 11 14.5C11 12.6 12.3 11.4 14.5 11.4H18.2V8.2Z" fill="#2C3E35"/>
@@ -168,10 +171,10 @@
       </button>
 
       <div class="flex items-center gap-1.5">
-        <button onclick="switchTab('about')" class="btn-secondary px-2.5 py-1.5 text-xs font-medium text-forest">
-          About
-        </button>
-        <button onclick="resetAndScan()" class="btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1">
+        <a href="#tonefit-guide-section" class="btn-secondary px-2.5 py-1.5 text-xs font-medium text-forest">
+          Guide
+        </a>
+        <button type="button" onclick="resetAndScan()" class="btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1">
           <svg class="w-3.5 h-3.5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
@@ -182,14 +185,14 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 w-full px-4 py-5 pb-10">
+  <main class="flex-1 w-full px-4 py-5 pb-12">
 
     <!-- ==================== TAB 1: SCAN & ANALYZER ==================== -->
     <section id="tab-scan" class="tab-pane active">
       <div class="text-center mb-6 pt-1">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand-light border border-borderSoft text-[11px] font-medium text-forest mb-3">
           <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-          Smart Color Analysis & Digital Draping
+          Smart Color Analysis &amp; Digital Draping
         </div>
         <h1 class="editorial-heading text-3xl font-semibold text-charcoal leading-tight tracking-tight mb-2.5">
           Dress in colors made for your skin.
@@ -198,10 +201,10 @@
           Find your exact skin tone, undertone, and outfit combinations.
         </p>
         <div class="flex items-center justify-center gap-2.5">
-          <button onclick="document.getElementById('analyzer-section').scrollIntoView({behavior:'smooth'})" class="btn-primary px-5 py-2.5 text-sm font-medium shadow-soft">
+          <button type="button" onclick="document.getElementById('analyzer-section').scrollIntoView({behavior:'smooth'})" class="btn-primary px-5 py-2.5 text-sm font-medium shadow-soft">
             Find My Colors
           </button>
-          <button onclick="switchTab('palette')" class="btn-secondary px-4 py-2.5 text-sm font-medium">
+          <button type="button" onclick="switchTab('palette')" class="btn-secondary px-4 py-2.5 text-sm font-medium">
             My Palette
           </button>
         </div>
@@ -213,9 +216,9 @@
           <div class="flex items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="editorial-heading text-lg font-semibold text-charcoal">1. Photo Sampler <span class="text-[10px] font-sans font-normal text-taupe bg-sand-light px-2 py-0.5 rounded-full ml-1">Optional</span></h2>
-              <p class="text-xs text-taupe mt-0.5">Upload a daylight photo & tap your skin.</p>
+              <p class="text-xs text-taupe mt-0.5">Upload a daylight photo &amp; tap your skin.</p>
             </div>
-            <button id="clear-photo-btn" onclick="clearUploadedPhoto()" class="hidden text-xs font-medium text-terracotta hover:underline shrink-0">
+            <button type="button" id="clear-photo-btn" onclick="clearUploadedPhoto()" class="hidden text-xs font-medium text-terracotta hover:underline shrink-0">
               Remove
             </button>
           </div>
@@ -255,7 +258,7 @@
                 <div class="min-w-0">
                   <p class="text-[10px] uppercase tracking-wider font-semibold text-taupe">Detected Match</p>
                   <p id="sampled-label" class="font-semibold text-charcoal text-sm truncate">Medium Wheatish</p>
-                  <p id="sampled-sub" class="text-[11px] text-taupe truncate">Medium & Olive • #C08C63</p>
+                  <p id="sampled-sub" class="text-[11px] text-taupe truncate">Medium &amp; Olive • #C08C63</p>
                 </div>
               </div>
             </div>
@@ -276,7 +279,7 @@
           <div class="flex flex-col gap-2 mb-4">
             <div class="flex items-center justify-between gap-2">
               <h2 class="editorial-heading text-lg font-semibold text-charcoal">3. Undertone</h2>
-              <button onclick="toggleQuiz()" class="btn-secondary px-2.5 py-1.5 text-[11px] font-medium text-forest flex items-center gap-1">
+              <button type="button" onclick="toggleQuiz()" class="btn-secondary px-2.5 py-1.5 text-[11px] font-medium text-forest flex items-center gap-1">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
@@ -289,22 +292,22 @@
           <div id="undertone-quiz" class="hidden mb-4 bg-alabaster border border-borderSoft rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center justify-between">
               <p class="text-xs font-semibold text-charcoal">Quick Undertone Finder</p>
-              <button onclick="toggleQuiz()" class="text-[11px] text-taupe hover:text-charcoal">Close</button>
+              <button type="button" onclick="toggleQuiz()" class="text-[11px] text-taupe hover:text-charcoal">Close</button>
             </div>
             <div>
               <p class="text-[11px] font-medium text-charcoal mb-1.5">1. Wrist veins in daylight:</p>
               <div class="flex flex-wrap gap-1.5">
-                <button data-q="veins" data-v="green" onclick="answerQuiz('veins','green')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Greenish</button>
-                <button data-q="veins" data-v="blue" onclick="answerQuiz('veins','blue')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Blue / Purple</button>
-                <button data-q="veins" data-v="mix" onclick="answerQuiz('veins','mix')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Mix</button>
+                <button type="button" data-q="veins" data-v="green" onclick="answerQuiz('veins','green')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Greenish</button>
+                <button type="button" data-q="veins" data-v="blue" onclick="answerQuiz('veins','blue')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Blue / Purple</button>
+                <button type="button" data-q="veins" data-v="mix" onclick="answerQuiz('veins','mix')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Mix</button>
               </div>
             </div>
             <div>
               <p class="text-[11px] font-medium text-charcoal mb-1.5">2. Jewelry that looks brighter:</p>
               <div class="flex flex-wrap gap-1.5">
-                <button data-q="metal" data-v="gold" onclick="answerQuiz('metal','gold')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Gold</button>
-                <button data-q="metal" data-v="silver" onclick="answerQuiz('metal','silver')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Silver</button>
-                <button data-q="metal" data-v="both" onclick="answerQuiz('metal','both')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Both</button>
+                <button type="button" data-q="metal" data-v="gold" onclick="answerQuiz('metal','gold')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Gold</button>
+                <button type="button" data-q="metal" data-v="silver" onclick="answerQuiz('metal','silver')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Silver</button>
+                <button type="button" data-q="metal" data-v="both" onclick="answerQuiz('metal','both')" class="quiz-btn px-3 py-1.5 text-[11px] rounded-lg border border-borderSoft bg-white">Both</button>
               </div>
             </div>
           </div>
@@ -317,12 +320,12 @@
           <div>
             <h2 class="editorial-heading text-lg font-semibold text-charcoal mb-2.5">4. Style Preference</h2>
             <div class="grid grid-cols-3 gap-2" id="style-pref-group">
-              <button data-style="Menswear" onclick="setStylePref('Menswear')" class="style-btn px-2 py-2 rounded-xl text-xs font-medium border border-borderSoft transition">Menswear</button>
-              <button data-style="Womenswear" onclick="setStylePref('Womenswear')" class="style-btn px-2 py-2 rounded-xl text-xs font-medium border border-borderSoft transition">Womenswear</button>
-              <button data-style="Unisex" onclick="setStylePref('Unisex')" class="style-btn px-2 py-2 rounded-xl text-xs font-medium border border-borderSoft transition">Unisex</button>
+              <button type="button" data-style="Menswear" onclick="setStylePref('Menswear')" class="style-btn px-2 py-2 rounded-xl text-xs font-medium border border-borderSoft transition">Menswear</button>
+              <button type="button" data-style="Womenswear" onclick="setStylePref('Womenswear')" class="style-btn px-2 py-2 rounded-xl text-xs font-medium border border-borderSoft transition">Womenswear</button>
+              <button type="button" data-style="Unisex" onclick="setStylePref('Unisex')" class="style-btn px-2 py-2 rounded-xl text-xs font-medium border border-borderSoft transition">Unisex</button>
             </div>
           </div>
-          <button onclick="revealPalette()" class="btn-primary w-full py-3.5 text-sm font-medium shadow-soft flex items-center justify-center gap-2">
+          <button type="button" onclick="revealPalette()" class="btn-primary w-full py-3.5 text-sm font-medium shadow-soft flex items-center justify-center gap-2">
             <span>View My Palette</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -331,16 +334,51 @@
         </div>
       </div>
 
-      <!-- Compact Link Card to About Section -->
-      <div class="card p-4 mt-5 flex items-center justify-between gap-3">
+      <!-- Always-Visible Publisher Guide, Color Rules, FAQ & Privacy on Scan Screen -->
+      <article id="tonefit-guide-section" class="card p-4 mt-6 space-y-4 text-xs text-taupe leading-relaxed">
         <div>
-          <p class="text-xs font-semibold text-charcoal">About ToneFit, Privacy &amp; Guide</p>
-          <p class="text-[11px] text-taupe">Read how ToneFit works and our privacy details.</p>
+          <h2 class="editorial-heading text-xl font-semibold text-charcoal mb-1.5">About ToneFit &amp; Color Harmony</h2>
+          <p>
+            ToneFit is an interactive wardrobe and color-pairing guide created to help everyday dressers choose colors that complement their natural complexion. Instead of guessing whether a shirt, jacket, or trouser shade works together, you can test tones against your skin tone, compare contrast, and explore balanced outfit combinations in one place.
+          </p>
         </div>
-        <button onclick="switchTab('about')" class="btn-secondary px-3 py-2 text-xs font-medium text-forest shrink-0">
-          Open
-        </button>
-      </div>
+
+        <div>
+          <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider mb-1.5">Understanding Skin Tone vs. Undertone</h3>
+          <p>
+            Your <strong>skin tone</strong> is the surface depth—ranging from porcelain and ivory to medium wheatish, olive, caramel, and deep espresso—while your <strong>undertone</strong> is the subtle hue beneath the surface. Warm undertones lean golden or peachy, cool undertones lean rosy or bluish, neutral undertones sit evenly between both, and olive undertones carry a muted greenish-tan cast.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider mb-1.5">How to Use ToneFit Step by Step</h3>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>Sample or Pick a Shade:</strong> Upload a clear daylight photo to sample a color locally or tap one of the 12 skin tone swatches.</li>
+            <li><strong>Identify Your Undertone:</strong> Choose Warm, Cool, Neutral, or Olive directly, or open the two-question Quick Quiz for vein and jewelry clues.</li>
+            <li><strong>Test Swatches &amp; Outfits:</strong> Open My Palette to preview shades in the Live Swatch Drape, browse occasion pairings in Outfits, or score any garment color in Quick Check.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider mb-1.5">Practical Outfit &amp; Lighting Tips</h3>
+          <p>
+            Always check fabric colors near indirect natural daylight when possible, because indoor warm bulbs or harsh overhead LEDs can shift how a garment reads. Anchor statement colors with versatile neutrals—such as charcoal, warm sand, navy, off-white, or olive—so your top and bottom layers feel intentional rather than busy.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider mb-1.5">Frequently Asked Questions</h3>
+          <p class="mb-1.5"><strong class="text-charcoal">Do I need to upload a photo?</strong> No. You can select your skin tone and undertone manually and use every palette, outfit, and color-check feature right away.</p>
+          <p><strong class="text-charcoal">Why can a color look great on a hanger but flat near the face?</strong> Colors close in brightness or clashing in temperature with your undertone can make skin look tired, whereas balanced contrast and aligned tones keep your look clean.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider mb-1.5">Privacy &amp; Cookies</h3>
+          <p>
+            ToneFit requires no sign-up, and photo color sampling runs locally inside your browser without uploading personal images to a remote server. Third-party vendors, including Google AdSense, use cookies or similar technologies to serve ads based on visits to this and other websites in line with Google's advertising policies.
+          </p>
+        </div>
+      </article>
     </section>
 
     <!-- ==================== TAB 2: MY PALETTE ==================== -->
@@ -362,7 +400,7 @@
 
       <div class="card p-4">
         <div class="flex flex-wrap items-center gap-1.5 mb-3">
-          <span id="profile-season-badge" class="px-2.5 py-0.5 rounded-full bg-forest text-white text-[11px] font-medium">Warm Autumn</span>
+          <span id="profile-season-badge" class="px-2.5 py-0.5 rounded-full bg-forest text-white text-[11px] font-medium">Warm Autumn / Spring</span>
           <span id="profile-undertone-badge" class="px-2.5 py-0.5 rounded-full bg-sand-light border border-borderSoft text-charcoal text-[11px] font-medium">Warm Undertone</span>
           <span id="profile-style-badge" class="px-2.5 py-0.5 rounded-full bg-alabaster border border-borderSoft text-taupe text-[11px] font-medium">Unisex</span>
         </div>
@@ -380,10 +418,10 @@
         </p>
 
         <div class="grid grid-cols-2 gap-2 mt-3">
-          <button onclick="downloadPaletteCard()" class="btn-primary px-3 py-2.5 text-xs font-medium flex items-center justify-center gap-1.5">
+          <button type="button" onclick="downloadPaletteCard()" class="btn-primary px-3 py-2.5 text-xs font-medium flex items-center justify-center gap-1.5">
             <span>Save Card</span>
           </button>
-          <button onclick="copyPaletteSummary()" class="btn-secondary px-3 py-2.5 text-xs font-medium flex items-center justify-center gap-1.5">
+          <button type="button" onclick="copyPaletteSummary()" class="btn-secondary px-3 py-2.5 text-xs font-medium flex items-center justify-center gap-1.5">
             <span>Copy</span>
           </button>
         </div>
@@ -407,11 +445,11 @@
 
       <div class="space-y-4">
         <div class="card p-4">
-          <h3 class="editorial-heading text-base font-semibold text-charcoal mb-3">Metals & Accessories</h3>
+          <h3 class="editorial-heading text-base font-semibold text-charcoal mb-3">Metals &amp; Accessories</h3>
           <div id="metals-list" class="space-y-2.5"></div>
         </div>
         <div class="card p-4">
-          <h3 class="editorial-heading text-base font-semibold text-charcoal mb-3">Best Fabrics & Prints</h3>
+          <h3 class="editorial-heading text-base font-semibold text-charcoal mb-3">Best Fabrics &amp; Prints</h3>
           <div id="fabrics-list" class="space-y-2.5"></div>
         </div>
       </div>
@@ -423,21 +461,21 @@
         <h2 class="editorial-heading text-2xl font-semibold text-charcoal">Outfit Pairings</h2>
         <p class="text-xs text-taupe">Tailored for <span id="outfit-profile-label" class="font-medium text-charcoal">your palette</span>.</p>
         <div class="flex items-center gap-2 pt-1">
-          <button onclick="shuffleOutfits()" class="btn-secondary flex-1 py-2 text-xs font-medium flex items-center justify-center gap-1.5">
+          <button type="button" onclick="shuffleOutfits()" class="btn-secondary flex-1 py-2 text-xs font-medium flex items-center justify-center gap-1.5">
             <span>Shuffle Looks</span>
           </button>
-          <button onclick="toggleSavedLooks()" id="saved-toggle-btn" class="btn-primary flex-1 py-2 text-xs font-medium flex items-center justify-center gap-1.5">
+          <button type="button" onclick="toggleSavedLooks()" id="saved-toggle-btn" class="btn-primary flex-1 py-2 text-xs font-medium flex items-center justify-center gap-1.5">
             Saved (<span id="saved-count">0</span>)
           </button>
         </div>
       </div>
 
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="occasion-tabs">
-        <button data-occ="All" onclick="filterOccasion('All')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">All</button>
-        <button data-occ="Daily Casual" onclick="filterOccasion('Daily Casual')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Daily Casual</button>
-        <button data-occ="Formal / Office" onclick="filterOccasion('Formal / Office')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Formal</button>
-        <button data-occ="Party / Festive" onclick="filterOccasion('Party / Festive')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Party</button>
-        <button data-occ="Winter Look" onclick="filterOccasion('Winter Look')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Winter</button>
+        <button type="button" data-occ="All" onclick="filterOccasion('All')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">All</button>
+        <button type="button" data-occ="Daily Casual" onclick="filterOccasion('Daily Casual')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Daily Casual</button>
+        <button type="button" data-occ="Formal / Office" onclick="filterOccasion('Formal / Office')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Formal</button>
+        <button type="button" data-occ="Party / Festive" onclick="filterOccasion('Party / Festive')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Party</button>
+        <button type="button" data-occ="Winter Look" onclick="filterOccasion('Winter Look')" class="occ-btn whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border border-borderSoft transition">Winter</button>
       </div>
 
       <div id="outfits-grid" class="grid grid-cols-1 gap-4"></div>
@@ -488,67 +526,25 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: ABOUT & PRIVACY ==================== -->
-    <section id="tab-about" class="tab-pane space-y-4">
-      <div class="text-center pt-1">
-        <h2 class="editorial-heading text-2xl font-semibold text-charcoal">About ToneFit</h2>
-        <p class="text-xs text-taupe mt-1">Guide, color styling tips, privacy &amp; contact details.</p>
-      </div>
-
-      <article class="card p-4 space-y-3 text-xs text-taupe leading-relaxed">
-        <h3 class="editorial-heading text-lg font-semibold text-charcoal">What is ToneFit?</h3>
-        <p>
-          ToneFit is a simple, fast web tool designed to help users explore skin tones, undertones, outfit combinations, and visual harmony without clutter. Whether you are planning everyday wear, seasonal styling, or visual palettes, ToneFit makes comparing shades quick and straightforward.
-        </p>
-
-        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">How to Use ToneFit</h3>
-        <ul class="list-disc pl-4 space-y-1.5">
-          <li><strong>Scan Tab:</strong> Upload a daylight photo (optional) or choose from 12 balanced skin tones, pick your undertone, and use the Quick Quiz if unsure.</li>
-          <li><strong>Palette Tab:</strong> Explore 8 best colors, 4 tricky shades, metals, and fabric tips using the Live Swatch Drape.</li>
-          <li><strong>Outfits Tab:</strong> Browse Daily Casual, Formal, Party, and Winter pairings and save your favorites.</li>
-          <li><strong>Check Tab:</strong> Pick or upload any garment color to score how well it matches your skin tone.</li>
-        </ul>
-
-        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">Styling &amp; Color Tips</h3>
-        <p>
-          Pairing bold or saturated pieces with balanced neutrals—such as charcoal, beige, navy, khaki, or off-white—helps keep outfits clean and versatile. Checking colors in natural daylight gives the most accurate view of how tones work together.
-        </p>
-
-        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">Privacy &amp; Advertising</h3>
-        <p>
-          ToneFit does not require account registration, and photo sampling runs 100% locally inside your browser—your photos are never uploaded to a server. Third-party advertising partners, including Google AdSense, may use cookies or similar technologies to serve relevant ads and measure ad performance in accordance with Google's advertising policies.
-        </p>
-
-        <h3 class="text-xs font-semibold text-charcoal uppercase tracking-wider pt-2">Contact</h3>
-        <p>
-          For questions, suggestions, or feedback regarding ToneFit, please reach out through our official project repository or published social channel.
-        </p>
-      </article>
-    </section>
-
   </main>
 
-  <!-- Always-Visible Portrait Bottom Navigation Bar (5 Tabs including About) -->
-  <nav class="fixed sm:sticky bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderSoft px-1 py-2 flex items-center justify-around">
-    <button data-tab="scan" onclick="switchTab('scan')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
+  <!-- Always-Visible Portrait Bottom Navigation Bar -->
+  <nav class="fixed sm:sticky bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderSoft px-2 py-2 flex items-center justify-around">
+    <button type="button" data-tab="scan" onclick="switchTab('scan')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       <span>Scan</span>
     </button>
-    <button data-tab="palette" onclick="switchTab('palette')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
+    <button type="button" data-tab="palette" onclick="switchTab('palette')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
       <span>Palette</span>
     </button>
-    <button data-tab="outfits" onclick="switchTab('outfits')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
+    <button type="button" data-tab="outfits" onclick="switchTab('outfits')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
       <span>Outfits</span>
     </button>
-    <button data-tab="check" onclick="switchTab('check')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
+    <button type="button" data-tab="check" onclick="switchTab('check')" class="mob-nav flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-[11px] font-medium transition">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       <span>Check</span>
-    </button>
-    <button data-tab="about" onclick="switchTab('about')" class="mob-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      <span>About</span>
     </button>
   </nav>
 
